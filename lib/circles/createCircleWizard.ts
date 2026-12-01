@@ -364,6 +364,8 @@ export function validatePlanCapacity(
   members: MemberDraft[],
   organizerParticipates: boolean,
   organizerRoleOrTier?: string | null,
+  /** Members per circle from the backend entitlements; wins over the tier guess. */
+  maxMembersPerCircle?: number | null,
 ): string | null {
   // Lazy import pattern avoided — keep wizard free of heavy deps.
   // Inline same limits as lib/circleCapacity.ts.
@@ -376,7 +378,12 @@ export function validatePlanCapacity(
     raw === 'circle pro' ||
     raw === 'circle_pro' ||
     raw === 'premium organizer';
-  const maxHands = isPremium ? 50 : 20;
+  const maxHands =
+    typeof maxMembersPerCircle === 'number' && maxMembersPerCircle > 0
+      ? maxMembersPerCircle
+      : isPremium
+        ? 50
+        : 20;
   const totalHands = members.length + (organizerParticipates ? 1 : 0);
   if (totalHands > maxHands) {
     return isPremium

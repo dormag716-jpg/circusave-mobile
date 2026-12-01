@@ -69,7 +69,8 @@ const emptyNewMember = (): MemberDraft => ({
 export default function CircleSetupWizardScreen() {
   const { t, i18n: translation } = useTranslation('createCircle');
   const { session } = useAuthSession();
-  const { planTier } = useEntitlements();
+  const { planTier, entitlements } = useEntitlements();
+  const maxMembers = entitlements.capabilities.maxMembersPerCircle;
   const { sourceCircleId } = useLocalSearchParams<{ sourceCircleId: string }>();
   const [activeStep, setActiveStep] = useState(0);
   const [circleName, setCircleName] = useState('');
@@ -323,6 +324,7 @@ export default function CircleSetupWizardScreen() {
       nextMembers,
       organizerParticipates,
       planTier,
+      maxMembers,
     );
     if (capError) {
       Alert.alert(t('errors.planLimitTitle'), capacityErrorMessage());
@@ -373,6 +375,7 @@ export default function CircleSetupWizardScreen() {
         members,
         organizerParticipates,
         planTier,
+        maxMembers,
       );
       if (capError) {
         Alert.alert(t('errors.planLimitTitle'), capacityErrorMessage());
@@ -408,11 +411,16 @@ export default function CircleSetupWizardScreen() {
           circles: existing,
           organizerRoleOrTier: planTier,
           organizerOwnedOnly: true,
+          maxOpenCircles: entitlements.capabilities.maxOpenCircles,
         });
         if (openCap.atCapacity) {
           Alert.alert(
-            t('errors.openCircleLimitTitle'),
-            t('errors.openCircleLimitBody'),
+            planTier === 'premium'
+              ? t('errors.openCircleLimitTitlePaid')
+              : t('errors.openCircleLimitTitle'),
+            planTier === 'premium'
+              ? t('errors.openCircleLimitBodyPaid', { count: openCap.maxOpenCircles ?? 0 })
+              : t('errors.openCircleLimitBody'),
             openCap.primaryOpenCircleId
               ? [
                   {
@@ -461,8 +469,8 @@ export default function CircleSetupWizardScreen() {
 
   function capacityErrorMessage() {
     return planTier === 'premium'
-      ? t('validation.premiumCapacity', { count: 50 })
-      : t('validation.freeCapacity', { count: 20, premiumCount: 50 });
+      ? t('validation.premiumCapacity', { count: maxMembers })
+      : t('validation.freeCapacity', { count: maxMembers, premiumCount: 50 });
   }
 
   function ConsentModal() {

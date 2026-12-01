@@ -188,10 +188,20 @@ export function buildOpenCircleCapacity(input: {
   organizerRoleOrTier?: string | null;
   /** When true, only count circles where userRole is organizer. Default true. */
   organizerOwnedOnly?: boolean;
+  /**
+   * Open circles the plan allows, from the backend entitlements (Free 1, Member Pro 1,
+   * Organizer Pro 2, legacy Pro unlimited = null). Wins over the tier guess below.
+   */
+  maxOpenCircles?: number | null;
 }): OpenCircleCapacity {
   const tier = normalizePlanTier(input.organizerRoleOrTier);
-  const unlimited = tier === 'premium';
-  const maxOpen = unlimited ? null : FREE_MAX_OPEN_CIRCLES;
+  const maxOpen =
+    input.maxOpenCircles !== undefined
+      ? input.maxOpenCircles
+      : tier === 'premium'
+        ? null
+        : FREE_MAX_OPEN_CIRCLES;
+  const unlimited = maxOpen === null;
   const organizerOnly = input.organizerOwnedOnly !== false;
 
   const open = input.circles.filter((circle) => {
@@ -212,14 +222,14 @@ export function buildOpenCircleCapacity(input: {
 
   const openCircleIds = open.map((c) => c.id);
   const used = openCircleIds.length;
-  const remaining = unlimited ? null : Math.max(0, FREE_MAX_OPEN_CIRCLES - used);
+  const remaining = maxOpen === null ? null : Math.max(0, maxOpen - used);
 
   return {
     tier,
     maxOpenCircles: maxOpen,
     usedOpenCircles: used,
     remainingOpenCircles: remaining,
-    atCapacity: unlimited ? false : used >= FREE_MAX_OPEN_CIRCLES,
+    atCapacity: maxOpen === null ? false : used >= maxOpen,
     unlimited,
     openCircleIds,
     primaryOpenCircleId: openCircleIds[0] ?? null,

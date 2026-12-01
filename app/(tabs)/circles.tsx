@@ -75,7 +75,7 @@ export default function CirclesScreen() {
   const layout = useLayoutMetrics();
   const compact = layout.compact;
   const { session, status } = useAuthSession();
-  const { planTier } = useEntitlements();
+  const { planTier, entitlements } = useEntitlements();
   const [circles, setCircles] = useState<BackendCircleSummary[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -133,8 +133,9 @@ export default function CirclesScreen() {
         circles,
         organizerRoleOrTier: planTier,
         organizerOwnedOnly: true,
+        maxOpenCircles: entitlements.capabilities.maxOpenCircles,
       }),
-    [circles, planTier],
+    [circles, planTier, entitlements.capabilities.maxOpenCircles],
   );
 
   const listData = useMemo(() => {

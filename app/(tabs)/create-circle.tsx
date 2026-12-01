@@ -29,7 +29,7 @@ type BenefitIcon = React.ComponentProps<typeof FontAwesome>['name'];
 export default function CreateCircleGuideScreen() {
   const { t } = useTranslation('createCircle');
   const { session } = useAuthSession();
-  const { planTier } = useEntitlements();
+  const { planTier, entitlements } = useEntitlements();
   const token = session?.session.token;
 
   const [circles, setCircles] = useState<BackendCircleSummary[]>([]);
@@ -71,6 +71,7 @@ export default function CreateCircleGuideScreen() {
     circles,
     organizerRoleOrTier: planTier,
     organizerOwnedOnly: true,
+    maxOpenCircles: entitlements.capabilities.maxOpenCircles,
   });
   const hasReachedLimit = shouldShowCreateTabLimitCard({
     hasSnapshot,
@@ -132,8 +133,14 @@ export default function CreateCircleGuideScreen() {
             <View style={styles.limitIcon}>
               <FontAwesome name="lock" size={24} color={colors.warning} />
             </View>
-            <Text style={styles.limitTitle}>{t('landing.limitTitle')}</Text>
-            <Text style={styles.limitText}>{t('landing.limitMessage')}</Text>
+            <Text style={styles.limitTitle}>
+              {planTier === 'premium' ? t('landing.limitTitlePaid') : t('landing.limitTitle')}
+            </Text>
+            <Text style={styles.limitText}>
+              {planTier === 'premium'
+                ? t('landing.limitMessagePaid', { count: openCap.maxOpenCircles ?? 0 })
+                : t('landing.limitMessage')}
+            </Text>
             {existingId ? (
               <Pressable
                 style={styles.upgradeButton}

@@ -101,4 +101,34 @@ describe('circleCapacity', () => {
     expect(openCircleLimitMessage(premium)).toContain('Organizer Pro');
     expect(openCircleLimitMessage(premium)).not.toMatch(/Premium organizers/i);
   });
+
+  test('backend open-circle limit wins over the tier guess (Organizer Pro runs 2)', () => {
+    const { buildOpenCircleCapacity } = require('../circles/circleCapacity');
+    const circles = [
+      { id: 'c1', status: 'draft', userRole: 'organizer' },
+      { id: 'c2', status: 'active', userRole: 'organizer' },
+    ];
+    const organizerPro = buildOpenCircleCapacity({
+      organizerRoleOrTier: 'premium',
+      maxOpenCircles: 2,
+      circles,
+    });
+    expect(organizerPro.maxOpenCircles).toBe(2);
+    expect(organizerPro.atCapacity).toBe(true);
+    expect(organizerPro.unlimited).toBe(false);
+    const oneOpen = buildOpenCircleCapacity({
+      organizerRoleOrTier: 'premium',
+      maxOpenCircles: 2,
+      circles: circles.slice(0, 1),
+    });
+    expect(oneOpen.atCapacity).toBe(false);
+    expect(oneOpen.remainingOpenCircles).toBe(1);
+    const legacy = buildOpenCircleCapacity({
+      organizerRoleOrTier: 'premium',
+      maxOpenCircles: null,
+      circles,
+    });
+    expect(legacy.unlimited).toBe(true);
+    expect(legacy.atCapacity).toBe(false);
+  });
 });

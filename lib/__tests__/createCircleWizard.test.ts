@@ -211,4 +211,17 @@ describe('createCircleWizard', () => {
     expect(proMessage).toContain('Organizer Pro circles');
     expect(proMessage).not.toMatch(/Premium/i);
   });
+
+  test('plan capacity uses the backend member limit when given (Member Pro stays at 20)', () => {
+    const twenty = Array.from({ length: 20 }, (_, index) =>
+      member({
+        draftId: `md_mp_${index}`,
+        firstName: 'Member',
+        lastName: `${index}`,
+        phone: `555-001-${String(index).padStart(4, '0')}`,
+      }),
+    );
+    expect(validatePlanCapacity(twenty, true, 'premium')).toBeNull();
+    expect(validatePlanCapacity(twenty, true, 'premium', 20)).not.toBeNull();
+  });
 });
