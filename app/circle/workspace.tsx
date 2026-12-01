@@ -1956,7 +1956,7 @@ function MemberContributionCard({
                   )}
                 >
                   {submittingHandId === hand.handId ? (
-                    <ActivityIndicator color={colors.primary} />
+                    <ActivityIndicator color={colors.onColor} />
                   ) : (
                     <Text style={styles.memberHandInlineButtonText}>
                       {contributionCopy(t, 'workspace.markAsSent')}
@@ -2922,11 +2922,10 @@ function RoundTab({
                       <View style={{ flexDirection: 'row', gap: 8 }}>
                         {canApprove ? (
                           <Pressable
-                            style={{ flex: 1, backgroundColor: colors.success, paddingVertical: 8, borderRadius: 16, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 6 }}
+                            style={{ flex: 1, backgroundColor: colors.accentText, minHeight: 44, paddingVertical: 8, borderRadius: radii.control, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 6 }}
                             disabled={isProcessing}
                             onPress={() => onApprove(member)}
                           >
-                            <FontAwesome name="check-circle-o" size={14} color={colors.onColor} />
                             <Text style={{ color: colors.onColor, fontSize: 13, fontWeight: '800' }}>
                               {contributionCopy(t, 'workspace.review.confirmAction')}
                             </Text>
@@ -2934,7 +2933,7 @@ function RoundTab({
                         ) : null}
                         {canReject ? (
                           <Pressable
-                            style={{ flex: 1, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.danger, paddingVertical: 8, borderRadius: 16, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 6 }}
+                            style={{ flex: 1, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.danger, minHeight: 44, paddingVertical: 8, borderRadius: radii.control, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 6 }}
                             disabled={isProcessing}
                             onPress={() => {
                               setRejectReasonCode('not_received');
@@ -2942,7 +2941,6 @@ function RoundTab({
                               setRejectTarget(member);
                             }}
                           >
-                            <FontAwesome name="times-circle-o" size={14} color={colors.danger} />
                             <Text style={{ color: colors.danger, fontSize: 13, fontWeight: '800' }}>
                               {contributionCopy(t, 'workspace.review.didntReceiveAction')}
                             </Text>
@@ -2959,11 +2957,10 @@ function RoundTab({
                     <>
                       <View style={{ flexDirection: 'row', gap: 8 }}>
                         <Pressable
-                          style={{ flex: 1, backgroundColor: colors.info, paddingVertical: 8, borderRadius: 16, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 6 }}
+                          style={{ flex: 1, backgroundColor: colors.primary, minHeight: 44, paddingVertical: 8, borderRadius: radii.control, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 6 }}
                           disabled={isProcessing}
                           onPress={() => onMarkPaid(member)}
                         >
-                          <FontAwesome name="check-circle-o" size={14} color={colors.onColor} />
                           <Text style={{ color: colors.onColor, fontSize: 13, fontWeight: '800' }}>
                             {contributionCopy(
                               t,
@@ -2973,7 +2970,7 @@ function RoundTab({
                         </Pressable>
                         {canRemindMembers && !isOwnRow ? (
                           <Pressable
-                            style={{ flex: 1, backgroundColor: colors.surfaceMuted, paddingVertical: 8, borderRadius: 16, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 6 }}
+                            style={{ flex: 1, backgroundColor: colors.surfaceMuted, minHeight: 44, paddingVertical: 8, borderRadius: radii.control, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 6 }}
                             disabled={isProcessing}
                             onPress={() => onRemind(member)}
                           >
@@ -3745,7 +3742,17 @@ function PeopleTab({
       });
       await onRefresh();
       setPendingStartConfirmations(null);
-      setPeopleNotice({ title: t('start.startedTitle'), body: t('start.startedBody'), tone: 'success' });
+      // The backend starts the schedule today when the planned date already passed.
+      const plannedStartPassed =
+        typeof circle.startDate === 'string' &&
+        circle.startDate.slice(0, 10) < new Date().toISOString().slice(0, 10);
+      setPeopleNotice({
+        title: t('start.startedTitle'),
+        body: plannedStartPassed
+          ? `${t('start.startedBody')} ${t('start.startedLateBody')}`
+          : t('start.startedBody'),
+        tone: 'success',
+      });
     } catch (error) {
       logClientError('Unable to start circle', error, { circleId: circle.id });
       setPendingStartConfirmations(null);
@@ -7007,16 +7014,15 @@ const styles = StyleSheet.create({
   },
   memberHandInlineButton: {
     alignItems: 'center',
-    borderColor: colors.primary,
-    borderRadius: 12,
-    borderWidth: 1,
+    backgroundColor: colors.primary,
+    borderRadius: radii.control,
     justifyContent: 'center',
     minHeight: 44,
     minWidth: 44,
     paddingHorizontal: 12,
   },
   memberHandInlineButtonText: {
-    color: colors.primary,
+    color: colors.onColor,
     fontSize: 13,
     fontWeight: '800',
   },

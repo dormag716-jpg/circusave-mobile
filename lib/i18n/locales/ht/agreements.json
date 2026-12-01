@@ -68,6 +68,8 @@
   "memberInformationalOnly": "Òganizatè ou a ap kòmanse gwoup la lè estrikti a pare. Ou pa bezwen aksepte anyen.",
   "missingBodyStructural": "Kòmanse gwoup la pou bloke estrikti a. Si sa nesesè, yon snapshot estrikti final kreye otomatikman lè ou kòmanse.",
   "started": "Gwoup la kòmanse.",
+  "startDateShiftNotice": "Dat kòmansman ki te planifye a pase deja. Orè a ap kòmanse jou ou lanse sèk la, kidonk dat sa yo ap avanse.",
+  "startedLate": "Dat kòmansman ou te planifye a pase deja, kidonk orè a kòmanse jodi a.",
   "retry": "Eseye ankò",
   "stale": "Estrikti sèk la chanje. Rafrechi epi revize nouvo snapshot la.",
   "genericError": "Demann nan pa t fini. Anyen pa t make kòm aksepte.",

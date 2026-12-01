@@ -68,6 +68,8 @@
   "memberInformationalOnly": "Tu organizador iniciará el círculo cuando la estructura esté lista. No se requiere ninguna aceptación de tu parte.",
   "missingBodyStructural": "Inicia el círculo para bloquear la estructura. Si hace falta, al iniciar se crea automáticamente una versión final de la estructura.",
   "started": "El círculo comenzó.",
+  "startDateShiftNotice": "La fecha de inicio prevista ya pasó. El calendario comenzará el día en que inicies, así que estas fechas se adelantan.",
+  "startedLate": "La fecha de inicio prevista ya pasó, así que el calendario comienza hoy.",
   "retry": "Reintentar",
   "stale": "La estructura cambió. Actualice y revise la nueva versión.",
   "genericError": "No se pudo completar la solicitud. No se marcó nada como aceptado.",

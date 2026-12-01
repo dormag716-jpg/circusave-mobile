@@ -94,6 +94,29 @@ function CheckRow({
   );
 }
 
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** Whole days to move the schedule forward when the planned start date already passed. */
+function scheduleShiftDays(dates: string[], today: Date = new Date()): number {
+  const times = dates
+    .map((value) => Date.parse(String(value).slice(0, 10)))
+    .filter((value) => Number.isFinite(value));
+  if (times.length === 0) return 0;
+  const todayUtc = Date.parse(today.toISOString().slice(0, 10));
+  return Math.max(0, Math.round((todayUtc - Math.min(...times)) / DAY_MS));
+}
+
+function shiftDate(value: string, days: number): string {
+  if (days <= 0) return value;
+  // Keep the original time of day so the shifted date does not slip across midnight
+  // in the viewer's time zone.
+  const base = Date.parse(String(value));
+  if (!Number.isFinite(base)) return value;
+  const shifted = new Date(base + days * DAY_MS).toISOString();
+  // A plain date stays a plain date so it is not read as UTC midnight and shown a day early.
+  return /^\d{4}-\d{2}-\d{2}$/.test(String(value)) ? shifted.slice(0, 10) : shifted;
+}
+
 export default function AgreementReviewScreen() {
   const { t, i18n } = useTranslation(['agreements', 'createCircle']);
   const language = normalizeAgreementLanguage(i18n.resolvedLanguage || i18n.language || 'en');
@@ -211,6 +234,13 @@ export default function AgreementReviewScreen() {
     () => (snapshot ? reviewHandRows(snapshot, members) : []),
     [snapshot, members],
   );
+  const shiftDays = useMemo(
+    () =>
+      scheduleShiftDays(
+        rows.map((row) => row.expectedPayoutDate).filter((value): value is string => Boolean(value)),
+      ),
+    [rows],
+  );
   const unclaimedRows = useMemo(() => rows.filter((row) => !row.claimed), [rows]);
   const needsUnclaimedConfirmation =
     unclaimedRows.length > 0 || Boolean(readiness?.requiresUnclaimedHandConfirmation);
@@ -274,7 +304,7 @@ export default function AgreementReviewScreen() {
                   });
                 },
               });
-              Alert.alert(t('started'), undefined, [
+              Alert.alert(t('started'), shiftDays > 0 ? t('startedLate') : undefined, [
                 {
                   text: 'OK',
                   onPress: () => router.replace(circleWorkspaceHref(circleId)),
@@ -380,6 +410,9 @@ export default function AgreementReviewScreen() {
 
             <View style={styles.card}>
               <Text style={styles.cardTitle}>{t('finalOrderTitle')}</Text>
+              {shiftDays > 0 ? (
+                <Text style={styles.body}>{t('startDateShiftNotice')}</Text>
+              ) : null}
               {rows.map((row) => {
                 const suffix = row.userId && row.userId === userId ? t('finalOrderYours') : '';
                 const label = row.name
@@ -399,7 +432,7 @@ export default function AgreementReviewScreen() {
                     <Text style={[styles.body, styles.orderLabel]}>
                       {label}
                       {row.expectedPayoutDate
-                        ? ` · ${formatDateTime(row.expectedPayoutDate, language)}`
+                        ? ` · ${formatDateTime(shiftDate(row.expectedPayoutDate, shiftDays), language)}`
                         : ''}
                     </Text>
                     <Text

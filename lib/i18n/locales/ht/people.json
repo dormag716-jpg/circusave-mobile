@@ -166,6 +166,7 @@
     "confirmUnclaimed": "Konfime w ap jere men ki poko reklame yo, oswa pataje envitasyon yo anvan.",
     "startedTitle": "Gwoup la kòmanse",
     "startedBody": "Kontribisyon yo aktif epi lòd peman an bloke.",
+    "startedLateBody": "Dat kòmansman ou te planifye a pase deja, kidonk orè a kòmanse jodi a.",
     "errorTitle": "Nou pa t ka kòmanse gwoup la",
     "unclaimedTitle": "Men ki poko reklame",
     "unclaimedBody_one": "{{count}} men planifye pa gen yon manm konekte. Ou ka pataje envitasyon an oswa jere pozisyon sa a.",
