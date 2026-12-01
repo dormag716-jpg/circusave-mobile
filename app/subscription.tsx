@@ -364,7 +364,16 @@ export default function SubscriptionScreen() {
     return null;
   })();
 
-  const statusMessage = isIos ? appleStatusMessage : playStatusMessage;
+  // An account that already has a paid plan sees the green "active" card below.
+  // Hide the neutral "coming soon" note and the unavailable error so the two do
+  // not contradict each other. Progress and result messages still show.
+  const hidePurchaseUnavailableNote =
+    isPremium && (playState.status === 'disabled' || playState.status === 'unsupported');
+  const statusMessage = isIos
+    ? appleStatusMessage
+    : hidePurchaseUnavailableNote
+      ? null
+      : playStatusMessage;
 
   return (
     <View style={styles.screen}>

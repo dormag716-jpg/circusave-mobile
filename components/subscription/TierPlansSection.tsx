@@ -149,7 +149,10 @@ export function TierPlansSection({
             </View>
 
             {periodView.line ? (
-              <Text style={styles.periodLine} accessibilityRole="text">
+              <Text
+                style={periodView.line === 'billed_unknown' ? styles.note : styles.periodLine}
+                accessibilityRole="text"
+              >
                 {t(PERIOD_LINE_KEY[periodView.line])}
               </Text>
             ) : null}
