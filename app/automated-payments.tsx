@@ -108,7 +108,7 @@ const styles = StyleSheet.create({
   },
   bankTitle: {
     fontSize: 18,
-    fontWeight: '900',
+    fontWeight: '800',
     color: colors.textStrong,
   },
   bankDescription: {

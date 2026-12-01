@@ -4,6 +4,7 @@ import { useFonts } from 'expo-font';
 import { router, Stack, usePathname } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
+import { InteractionManager } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import 'react-native-reanimated';
@@ -105,7 +106,16 @@ function LaunchSplashController() {
       return;
     }
     hidden.current = true;
-    void SplashScreen.hideAsync();
+    // Keep the white splash up until the first route has had a chance to
+    // commit and paint, so there is no blank frame between splash and screen.
+    // No cleanup on purpose: the splash must still hide if this effect re-runs.
+    InteractionManager.runAfterInteractions(() => {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          void SplashScreen.hideAsync();
+        });
+      });
+    });
   }, [isInitializing, status]);
 
   return null;

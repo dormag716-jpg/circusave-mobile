@@ -1,3 +1,4 @@
+import Feather from '@expo/vector-icons/Feather';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useRef, useState } from 'react';
@@ -51,7 +52,8 @@ import {
   createCircleHref,
 } from '@/lib/platform/navigation';
 import { isOrganizer } from '@/lib/platform/permissions';
-import { colors } from '@/lib/shared/theme';
+import { ProgressRing } from '@/components/ProgressRing';
+import { colors, radii, shadows } from '@/lib/shared/theme';
 import type { BackendCircleSummary } from '@/lib/shared/types';
 import {
   circleLifecycleBadgeLabel,
@@ -384,7 +386,7 @@ export default function CirclesScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.screen} edges={['top', 'left', 'right']}>
+    <SafeAreaView style={styles.screen} edges={['left', 'right']}>
       <FlatList
         data={listData}
         keyExtractor={(item) => item.id}
@@ -399,8 +401,13 @@ export default function CirclesScreen() {
         showsVerticalScrollIndicator={false}
         ListHeaderComponent={
           <View style={[styles.header, compact && styles.headerCompact]}>
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, alignItems: 'flex-start', justifyContent: 'space-between' }}>
-              <View style={{ flexGrow: 1, flexShrink: 1, flexBasis: 180 }}>
+            <View
+              style={[
+                styles.titleBand,
+                { marginHorizontal: -layout.gutter, paddingHorizontal: layout.gutter },
+              ]}
+            >
+              <View style={{ flexGrow: 1, flexShrink: 1, flexBasis: 160 }}>
                 <Text style={[styles.title, compact && styles.titleCompact]}>{t('myCircles')}</Text>
                 <Text style={[styles.subtitle, compact && styles.subtitleCompact]}>
                   {t('subtitle')}
@@ -434,17 +441,13 @@ export default function CirclesScreen() {
                 ) : null}
               </View>
               <Pressable
-                style={({ pressed }) => [{
-                  flexDirection: 'row', alignItems: 'center', gap: 6,
-                  backgroundColor: `${colors.primary}12`, borderRadius: 12,
-                  paddingHorizontal: 12, paddingVertical: 8, marginTop: 4,
-                }, pressed && { opacity: 0.7 }]}
+                style={({ pressed }) => [styles.joinButton, pressed && { opacity: 0.7 }]}
                 onPress={() => router.push('/join-circle')}
                 accessibilityRole="button"
                 accessibilityLabel={t('joinByCodeAccessibility')}
               >
-                <FontAwesome name="key" size={13} color={colors.primary} />
-                <Text style={{ fontSize: 13, fontWeight: '800', color: colors.primary }}>{t('joinByCode')}</Text>
+                <Feather name="key" size={14} color={colors.primary} />
+                <Text style={styles.joinButtonText}>{t('joinByCode')}</Text>
               </Pressable>
             </View>
             {error && hasAnyCircles ? (
@@ -552,7 +555,7 @@ export default function CirclesScreen() {
                   {t('completedDescription')}
                 </Text>
               </View>
-              <FontAwesome name="chevron-right" size={16} color={colors.muted} />
+              <Feather name="chevron-right" size={18} color={colors.muted} />
             </Pressable>
 
             <View style={[styles.howItWorksContainer, compact && styles.howItWorksCompact]}>
@@ -568,10 +571,10 @@ export default function CirclesScreen() {
                 <Text style={[styles.howItWorksTitle, { marginBottom: 0 }]}>
                   {t('joiningTitle')}
                 </Text>
-                <FontAwesome
+                <Feather
                   name={howItWorksExpanded ? 'chevron-up' : 'chevron-down'}
-                  size={16}
-                  color={colors.text}
+                  size={18}
+                  color={colors.muted}
                 />
               </Pressable>
 
@@ -657,9 +660,9 @@ export default function CirclesScreen() {
             : t('createCircle')
         }
       >
-        <FontAwesome
+        <Feather
           name={openCap.atCapacity ? 'arrow-right' : 'plus'}
-          size={28}
+          size={24}
           color={colors.onColor}
         />
       </Pressable>
@@ -745,7 +748,7 @@ function CircleCard({
                     : isClosed
                       ? { backgroundColor: colors.surfaceMuted }
                       : isLiveActive
-                        ? { backgroundColor: colors.successSoft }
+                        ? { backgroundColor: colors.accentWash }
                         : null,
                 ]}
               >
@@ -758,7 +761,7 @@ function CircleCard({
                         : isClosed
                           ? colors.text
                           : isLiveActive
-                            ? colors.successText
+                            ? colors.accentText
                             : colors.primary,
                     },
                   ]}
@@ -811,9 +814,9 @@ function CircleCard({
               {viewerPosition ? (
                 <Text
                   style={{
-                    color: colors.success,
+                    color: colors.accentText,
                     fontSize: 13,
-                    fontWeight: '800',
+                    fontWeight: '700',
                     marginTop: 4,
                   }}
                 >
@@ -837,18 +840,15 @@ function CircleCard({
           )}
         </View>
         {!isSetup && isLiveActive ? (
-          <View style={{ alignItems: 'center' }}>
-            <View style={[styles.progressRing, compact && styles.progressRingCompact]}>
-              <Text style={[styles.progressText, compact && styles.progressTextCompact]}>
-                {progress}%
-              </Text>
-            </View>
+          <View style={{ alignItems: 'center', maxWidth: 96 }}>
+            <ProgressRing percent={progress} size={compact ? 52 : 60} stroke={5} />
             <Text
               style={{
-                color: colors.muted,
+                color: colors.subtle,
                 fontSize: 11,
-                fontWeight: '800',
+                fontWeight: '600',
                 marginTop: 6,
+                textAlign: 'center',
               }}
             >
               {t('confirmed', {
@@ -880,7 +880,7 @@ function CircleCard({
         <Text style={styles.openButtonText}>
           {isSetup ? t('continueSetup') : t('openCircleButton')}
         </Text>
-        <FontAwesome name="arrow-right" size={18} color={colors.onColor} />
+        <Feather name="arrow-right" size={16} color={colors.onColor} />
       </View>
     </Pressable>
   );
@@ -903,20 +903,44 @@ function EmptyState() {
 }
 
 const styles = StyleSheet.create({
+  titleBand: {
+    alignItems: 'flex-start',
+    backgroundColor: colors.card,
+    borderBottomColor: colors.cardBorder,
+    borderBottomWidth: 1,
+    flexDirection: 'row',
+    gap: 8,
+    justifyContent: 'space-between',
+    marginBottom: 4,
+    paddingBottom: 12,
+    paddingTop: 12,
+  },
+  joinButton: {
+    alignItems: 'center',
+    backgroundColor: colors.card,
+    borderColor: colors.cardBorder,
+    borderRadius: radii.control,
+    borderWidth: 1,
+    flexDirection: 'row',
+    gap: 6,
+    minHeight: 40,
+    paddingHorizontal: 12,
+  },
+  joinButtonText: { color: colors.primary, fontSize: 13, fontWeight: '700' },
   // Compact (short or narrow) windows: smaller type, padding and gaps so cards
   // stay readable without filling the screen.
-  contentCompact: { paddingTop: 12 },
-  headerCompact: { marginBottom: 16 },
-  titleCompact: { fontSize: 26 },
-  subtitleCompact: { fontSize: 14, lineHeight: 20 },
-  howItWorksCompact: { borderRadius: 20, marginTop: 16, padding: 16 },
+  contentCompact: { paddingTop: 0 },
+  headerCompact: { marginBottom: 12 },
+  titleCompact: { fontSize: 22 },
+  subtitleCompact: { fontSize: 13, lineHeight: 18 },
+  howItWorksCompact: { marginTop: 12, padding: 14 },
   fabCompact: { borderRadius: 28, height: 56, width: 56 },
-  cardCompact: { borderRadius: 22, padding: 16 },
-  circleNameCompact: { fontSize: 20 },
+  cardCompact: { borderRadius: 18, padding: 14 },
+  circleNameCompact: { fontSize: 18 },
   progressRingCompact: { borderRadius: 30, borderWidth: 5, height: 60, width: 60 },
   progressTextCompact: { fontSize: 16 },
-  detailsRowCompact: { gap: 16, marginTop: 14 },
-  openButtonCompact: { marginTop: 14, minHeight: 48 },
+  detailsRowCompact: { gap: 12, marginTop: 12 },
+  openButtonCompact: { marginTop: 12, minHeight: 46 },
   emptyStateCompact: { paddingVertical: 28 },
   emptyTitleCompact: { fontSize: 20, marginTop: 14 },
   emptySubtitleCompact: { fontSize: 15, marginTop: 8 },
@@ -928,28 +952,29 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     // Clears the create button, which sits above the assistant button.
     paddingBottom: 120 + ASSISTANT_FAB_SIZE + ASSISTANT_FAB_MARGIN,
-    paddingTop: 20,
+    paddingTop: 0,
     width: '100%',
   },
   header: {
-    marginBottom: 32,
+    marginBottom: 0,
   },
   title: {
     color: colors.textStrong,
-    fontSize: 34,
-    fontWeight: '900',
+    fontSize: 24,
+    fontWeight: '800',
+    letterSpacing: -0.3,
   },
   subtitle: {
     color: colors.muted,
-    fontSize: 16,
-    lineHeight: 22,
-    marginTop: 4,
+    fontSize: 13,
+    lineHeight: 18,
+    marginTop: 2,
   },
   freePlanHint: {
-    color: colors.primaryDark,
-    fontSize: 13,
+    color: colors.accentText,
+    fontSize: 12,
     fontWeight: '700',
-    marginTop: 8,
+    marginTop: 6,
   },
   inlineErrorBanner: {
     alignItems: 'center',
@@ -973,7 +998,7 @@ const styles = StyleSheet.create({
   inlineErrorRetry: {
     color: colors.primary,
     fontSize: 13,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   purgeSetupBtn: {
     alignSelf: 'flex-start',
@@ -1014,21 +1039,22 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
   sectionTitle: {
-    color: colors.text,
-    fontSize: 22,
-    fontWeight: '900',
+    color: colors.textStrong,
+    fontSize: 16,
+    fontWeight: '800',
   },
   sectionCount: {
-    color: colors.primary,
-    fontSize: 20,
-    fontWeight: '700',
+    color: colors.accentText,
+    fontSize: 16,
+    fontWeight: '800',
   },
   card: {
     backgroundColor: colors.card,
     borderColor: colors.cardBorder,
-    borderRadius: 28,
+    borderRadius: 18,
     borderWidth: 1,
-    padding: 22,
+    padding: 16,
+    ...shadows.small,
   },
   cardPressed: {
     opacity: 0.95,
@@ -1050,36 +1076,37 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   circleName: {
-    color: colors.text,
-    fontSize: 26,
-    fontWeight: '900',
+    color: colors.textStrong,
+    fontSize: 19,
+    fontWeight: '800',
   },
   organizerTag: {
-    backgroundColor: colors.success,
+    backgroundColor: colors.goldWash,
     borderRadius: 999,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
   },
   organizerTagText: {
-    color: colors.onColor,
+    color: colors.primary,
     fontSize: 11,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   setupTag: {
     backgroundColor: colors.warningSoft,
     borderRadius: 999,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
   },
   setupTagText: {
     color: colors.warningText,
     fontSize: 11,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   circleMeta: {
     color: colors.muted,
-    fontSize: 15,
-    marginTop: 4,
+    fontSize: 13,
+    fontWeight: '600',
+    marginTop: 6,
   },
   progressRing: {
     alignItems: 'center',
@@ -1093,47 +1120,50 @@ const styles = StyleSheet.create({
   progressText: {
     color: colors.primary,
     fontSize: 22,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   detailsRow: {
+    borderTopColor: colors.cardBorder,
+    borderTopWidth: 1,
     flexDirection: 'row',
-    gap: 40,
-    marginTop: 28,
+    gap: 16,
+    marginTop: 14,
+    paddingTop: 12,
   },
   detail: {
     flex: 1,
   },
   detailLabel: {
-    color: colors.muted,
-    fontSize: 13,
-    fontWeight: '700',
+    color: colors.subtle,
+    fontSize: 12,
+    fontWeight: '600',
   },
   detailValue: {
-    color: colors.text,
-    fontSize: 21,
-    fontWeight: '900',
-    marginTop: 4,
+    color: colors.textStrong,
+    fontSize: 16,
+    fontWeight: '800',
+    marginTop: 2,
   },
   openButton: {
     alignItems: 'center',
     backgroundColor: colors.primary,
-    borderRadius: 999,
+    borderRadius: radii.control,
     flexDirection: 'row',
-    gap: 10,
+    gap: 8,
     justifyContent: 'center',
-    marginTop: 28,
-    minHeight: 58,
+    marginTop: 14,
+    minHeight: 48,
   },
   openButtonText: {
     color: colors.onColor,
-    fontSize: 17,
-    fontWeight: '900',
+    fontSize: 15,
+    fontWeight: '700',
   },
   centerCard: {
     alignItems: 'center',
     backgroundColor: colors.card,
     borderColor: colors.cardBorder,
-    borderRadius: 24,
+    borderRadius: 18,
     borderWidth: 1,
     padding: 28,
   },
@@ -1144,32 +1174,28 @@ const styles = StyleSheet.create({
   },
   retryButton: {
     backgroundColor: colors.primary,
-    borderRadius: 999,
+    borderRadius: 12,
     marginTop: 18,
     paddingHorizontal: 20,
     paddingVertical: 12,
   },
   retryButtonText: {
     color: colors.onColor,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   fab: {
     alignItems: 'center',
     backgroundColor: colors.primary,
-    borderRadius: 34,
+    borderRadius: 28,
     // The assistant button uses this same corner. Keep the create/continue
     // button one button-height above it, with a small gap.
     bottom: 24 + 68 + ASSISTANT_FAB_MARGIN,
-    elevation: 8,
-    height: 68,
+    height: 56,
     justifyContent: 'center',
     position: 'absolute',
     right: 24,
-    shadowColor: colors.shadow,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    width: 68,
+    width: 56,
+    ...shadows.medium,
   },
   fabPressed: {
     transform: [{ scale: 0.95 }],
@@ -1182,7 +1208,7 @@ const styles = StyleSheet.create({
   emptyTitle: {
     color: colors.text,
     fontSize: 24,
-    fontWeight: '900',
+    fontWeight: '800',
     marginTop: 32,
     textAlign: 'center',
   },
@@ -1196,35 +1222,37 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: colors.card,
     borderColor: colors.cardBorder,
-    borderRadius: 20,
+    borderRadius: radii.control,
     borderWidth: 1,
     flexDirection: 'row',
     gap: 12,
-    marginTop: 24,
-    padding: 18,
+    marginTop: 16,
+    paddingHorizontal: 14,
+    paddingVertical: 14,
   },
   completedLinkTitle: {
     color: colors.textStrong,
-    fontSize: 16,
-    fontWeight: '900',
+    fontSize: 14,
+    fontWeight: '700',
   },
   completedLinkSubtitle: {
     color: colors.muted,
-    fontSize: 13,
-    lineHeight: 18,
-    marginTop: 4,
+    fontSize: 12,
+    lineHeight: 16,
+    marginTop: 2,
   },
   howItWorksContainer: {
-    marginTop: 24,
+    marginTop: 12,
     backgroundColor: colors.card,
-    borderRadius: 24,
-    padding: 24,
+    borderRadius: radii.control,
+    paddingHorizontal: 14,
+    paddingVertical: 14,
     borderWidth: 1,
     borderColor: colors.cardBorder,
   },
   howItWorksTitle: {
-    fontSize: 20,
-    fontWeight: '900',
+    fontSize: 14,
+    fontWeight: '700',
     color: colors.textStrong,
     marginBottom: 20,
   },
@@ -1243,9 +1271,9 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   stepNumberText: {
-    color: colors.primary,
+    color: colors.accentText,
     fontSize: 12,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   stepContent: {
     flex: 1,

@@ -506,7 +506,7 @@ export default function CircleSetupWizardScreen() {
               <Text
                 style={{
                   fontSize: 22,
-                  fontWeight: '900',
+                  fontWeight: '800',
                   color: colors.textStrong,
                   textAlign: 'center',
                 }}
@@ -557,7 +557,7 @@ export default function CircleSetupWizardScreen() {
               style={({ pressed }) => [
                 {
                   backgroundColor: colors.primary,
-                  borderRadius: 20,
+                  borderRadius: 18,
                   minHeight: 56,
                   justifyContent: 'center',
                   alignItems: 'center',
@@ -580,7 +580,7 @@ export default function CircleSetupWizardScreen() {
               {isSubmitting ? (
                 <ActivityIndicator color={colors.onColor} />
               ) : (
-                <Text style={{ color: colors.onColor, fontSize: 17, fontWeight: '900' }}>
+                <Text style={{ color: colors.onColor, fontSize: 17, fontWeight: '800' }}>
                   {t('actions.createCircle')}
                 </Text>
               )}
@@ -588,7 +588,7 @@ export default function CircleSetupWizardScreen() {
             <Pressable
               style={({ pressed }) => [
                 {
-                  borderRadius: 20,
+                  borderRadius: 18,
                   minHeight: 52,
                   justifyContent: 'center',
                   alignItems: 'center',
@@ -1398,7 +1398,7 @@ const styles = StyleSheet.create({
   mainTitle: {
     color: colors.textStrong,
     fontSize: 28,
-    fontWeight: '900',
+    fontWeight: '800',
     marginBottom: 24,
   },
   card: {
@@ -1543,7 +1543,7 @@ const styles = StyleSheet.create({
     color: colors.textStrong,
     flex: 1,
     fontSize: 18,
-    fontWeight: '900',
+    fontWeight: '800',
     marginRight: 12,
   },
   reviewSummaryBadge: {
@@ -1582,7 +1582,7 @@ const styles = StyleSheet.create({
   metricValue: {
     color: colors.textStrong,
     fontSize: 16,
-    fontWeight: '900',
+    fontWeight: '800',
     marginTop: 4,
   },
   reviewMembersList: {
@@ -1609,7 +1609,7 @@ const styles = StyleSheet.create({
   },
   reviewMemberAvatarText: {
     color: colors.primaryDark,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   reviewMemberInfo: {
     flex: 1,
@@ -1663,7 +1663,7 @@ const styles = StyleSheet.create({
   },
   nextText: {
     color: colors.onColor,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   disabledButton: {
     opacity: 0.65,

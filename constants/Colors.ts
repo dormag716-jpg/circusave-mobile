@@ -9,10 +9,10 @@ export default {
   },
   dark: {
     text: '#F1F5F9',
-    background: '#0F172A',
-    card: '#1E2937',
-    tint: '#A78BFA',
+    background: '#0B1F36',
+    card: '#102E50',
+    tint: '#6DD9C2',
     tabIconDefault: '#94A3B8',
-    tabIconSelected: '#A78BFA',
+    tabIconSelected: '#6DD9C2',
   },
 };

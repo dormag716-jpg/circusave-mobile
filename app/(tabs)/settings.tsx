@@ -106,7 +106,7 @@ export default function SettingsScreen() {
     : t('settings:freePlanUpgrade');
 
   return (
-    <SafeAreaView style={styles.screen} edges={['top']}>
+    <SafeAreaView style={styles.screen} edges={['left', 'right']}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
 
         {/* Profile Header */}
@@ -579,7 +579,7 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     marginBottom: 2,
   },
-  name: { fontSize: 22, fontWeight: '900', color: colors.textStrong },
+  name: { fontSize: 22, fontWeight: '800', color: colors.textStrong },
   premiumBadge: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -591,7 +591,7 @@ const styles = StyleSheet.create({
   premiumBadgeText: {
     color: colors.onColor,
     fontSize: 9,
-    fontWeight: '900',
+    fontWeight: '800',
     letterSpacing: 0.8,
   },
   email: { color: colors.muted, fontSize: 14, marginBottom: 12 },
@@ -711,7 +711,7 @@ const styles = StyleSheet.create({
 
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(15, 23, 42, 0.6)',
+    backgroundColor: 'rgba(16, 46, 80, 0.6)',
     justifyContent: 'flex-end',
   },
   modalContent: {

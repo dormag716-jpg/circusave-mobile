@@ -15,25 +15,33 @@ function sourceFiles(directory: string): string[] {
 
 describe('light-theme color consistency', () => {
   test('exposes the approved brand and semantic palette', () => {
+    // Mirrors Web/src/app/brand-theme.css.
     expect(colors).toMatchObject({
-      primary: '#6B46C1',
-      primaryDark: '#4C1D95',
-      primaryLight: '#A78BFA',
-      primarySoft: '#F5F3FF',
-      primaryBorder: '#DDD6FE',
-      success: '#10B981',
-      successText: '#047857',
-      successSoft: '#D1FAE5',
+      primary: '#102E50',
+      primaryLight: '#6DD9C2',
+      primarySoft: '#E1F5EE',
+      primaryBorder: '#D6EBE5',
+      accent: '#079982',
+      accentText: '#087E70',
+      gold: '#F5AA20',
+      goldWash: '#F8D993',
+      background: '#FBFAF6',
+      card: '#FFFFFF',
+      cardBorder: '#E8ECE8',
+      success: '#16A34A',
+      successText: '#166534',
+      successSoft: '#DCFCE7',
       warning: '#F59E0B',
       warningText: '#92400E',
       warningSoft: '#FEF3C7',
-      danger: '#EF4444',
+      danger: '#DC2626',
       dangerText: '#991B1B',
       dangerSoft: '#FEF2F2',
       info: '#2563EB',
       infoText: '#1E40AF',
       infoSoft: '#EFF6FF',
     });
+
   });
 
   test('keeps opaque interface colors in the shared theme', () => {

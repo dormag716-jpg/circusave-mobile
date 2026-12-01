@@ -766,7 +766,7 @@ const styles = StyleSheet.create({
   },
   modalBackdrop: {
     flex: 1,
-    backgroundColor: 'rgba(15, 23, 42, 0.45)',
+    backgroundColor: 'rgba(16, 46, 80, 0.45)',
     justifyContent: 'center',
     padding: spacing.screenX,
   },

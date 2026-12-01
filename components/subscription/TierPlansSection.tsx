@@ -246,11 +246,11 @@ const styles = StyleSheet.create({
   pendingText: { color: colors.textStrong, fontWeight: '600' },
   card: {
     backgroundColor: 'rgba(255,255,255,0.92)',
-    borderRadius: 24,
+    borderRadius: 18,
     padding: 18,
     gap: 6,
     borderWidth: 1,
-    borderColor: 'rgba(107,70,193,0.10)',
+    borderColor: 'rgba(16,46,80,0.10)',
   },
   cardCurrent: { borderColor: colors.primaryDark, borderWidth: 2 },
   cardHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },

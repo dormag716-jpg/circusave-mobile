@@ -1002,7 +1002,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 6,
     paddingHorizontal: 12,
-    borderRadius: radii.pill,
+    borderRadius: 12,
     backgroundColor: colors.card,
   },
   retryButtonText: {
@@ -1060,7 +1060,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: colors.primary,
   },
-  title: { color: colors.textStrong, fontSize: 15, fontWeight: '900' },
+  title: { color: colors.textStrong, fontSize: 15, fontWeight: '800' },
   subtitle: { color: colors.muted, fontSize: 12, marginTop: 2 },
   planDot: { width: 9, height: 9, borderRadius: 5, backgroundColor: colors.warning },
   planDotPremium: { backgroundColor: colors.success },
@@ -1114,7 +1114,7 @@ const styles = StyleSheet.create({
   contextCard: {
     flexDirection: 'row',
     gap: 12,
-    backgroundColor: colors.premiumLavenderSoft,
+    backgroundColor: colors.premiumAccentSoft,
     borderRadius: 18,
     padding: 14,
     marginBottom: 20,
@@ -1128,7 +1128,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.card,
   },
   contextText: { flex: 1 },
-  contextTitle: { color: colors.primaryDark, fontWeight: '900', fontSize: 13 },
+  contextTitle: { color: colors.primaryDark, fontWeight: '800', fontSize: 13 },
   contextCopy: {
     color: colors.primaryDark,
     opacity: 0.72,
@@ -1191,7 +1191,7 @@ const styles = StyleSheet.create({
   refusalLabel: {
     color: colors.warning,
     fontSize: 8,
-    fontWeight: '900',
+    fontWeight: '800',
     letterSpacing: 0.6,
     marginTop: 8,
   },

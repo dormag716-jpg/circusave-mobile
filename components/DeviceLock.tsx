@@ -688,7 +688,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     alignSelf: 'stretch',
     backgroundColor: colors.primary,
-    borderRadius: radii.pill,
+    borderRadius: 12,
     minHeight: 52,
     justifyContent: 'center',
     paddingHorizontal: 32,

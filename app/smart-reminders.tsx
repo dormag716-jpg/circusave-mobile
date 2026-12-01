@@ -166,7 +166,7 @@ const styles = StyleSheet.create({
     color: colors.textStrong,
     flex: 1,
     fontSize: 19,
-    fontWeight: '900',
+    fontWeight: '800',
     textAlign: 'center',
   },
   headerSpacer: {
@@ -209,7 +209,7 @@ const styles = StyleSheet.create({
   circleName: {
     color: colors.textStrong,
     fontSize: 15,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   circleMeta: {
     color: colors.muted,
@@ -232,7 +232,7 @@ const styles = StyleSheet.create({
   stateTitle: {
     color: colors.textStrong,
     fontSize: 16,
-    fontWeight: '900',
+    fontWeight: '800',
     textAlign: 'center',
   },
   stateText: {
@@ -251,7 +251,7 @@ const styles = StyleSheet.create({
   retryText: {
     color: colors.onColor,
     fontSize: 13,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   pressed: {
     opacity: 0.75,

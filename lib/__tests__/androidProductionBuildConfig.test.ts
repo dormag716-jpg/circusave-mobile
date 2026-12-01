@@ -169,7 +169,7 @@ describe('Android production build configuration', () => {
     expect(
       existsSync(path.join(root, appConfig.expo.android.adaptiveIcon.foregroundImage)),
     ).toBe(true);
-    expect(appConfig.expo.splash.backgroundColor).toBe('#F8FAFC');
+    expect(appConfig.expo.splash.backgroundColor).toBe('#FFFFFF');
 
     const splash = readFileSync(path.join(root, appConfig.expo.splash.image));
     expect(splash.subarray(0, 8).toString('hex')).toBe('89504e470d0a1a0a');

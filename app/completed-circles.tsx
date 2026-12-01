@@ -199,7 +199,7 @@ const styles = StyleSheet.create({
   title: {
     color: colors.textStrong,
     fontSize: 20,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   pressed: {
     opacity: 0.7,
@@ -228,7 +228,7 @@ const styles = StyleSheet.create({
   errorTitle: {
     color: colors.text,
     fontSize: 18,
-    fontWeight: '900',
+    fontWeight: '800',
     marginTop: 16,
   },
   errorSubtitle: {
@@ -256,7 +256,7 @@ const styles = StyleSheet.create({
   card: {
     backgroundColor: colors.card,
     borderColor: colors.cardBorder,
-    borderRadius: 24,
+    borderRadius: 18,
     borderWidth: 1,
     padding: 20,
   },
@@ -277,7 +277,7 @@ const styles = StyleSheet.create({
   circleName: {
     color: colors.textStrong,
     fontSize: 20,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   organizerTag: {
     backgroundColor: `${colors.primary}20`,
@@ -315,7 +315,7 @@ const styles = StyleSheet.create({
   detailValue: {
     color: colors.text,
     fontSize: 18,
-    fontWeight: '900',
+    fontWeight: '800',
     marginTop: 4,
   },
   emptyState: {
@@ -335,7 +335,7 @@ const styles = StyleSheet.create({
   emptyTitle: {
     color: colors.textStrong,
     fontSize: 22,
-    fontWeight: '900',
+    fontWeight: '800',
     marginBottom: 12,
     textAlign: 'center',
   },

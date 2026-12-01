@@ -45,6 +45,7 @@ import {
 import { googleSignInMessageKey } from '@/lib/auth/googleSignInOutcome';
 import { backendAuthMessage, describeNetworkError } from '@/lib/platform/networkErrors';
 import { postAuthHrefFromUrl } from '@/lib/platform/navigation';
+import { BrandWordmark } from '@/components/BrandHeader';
 import { colors, shadows, spacing } from '@/lib/shared/theme';
 import { FORM_MAX_WIDTH } from '@/lib/shared/responsive';
 import { useKeyboardReveal } from '@/lib/shared/useKeyboardReveal';
@@ -294,12 +295,7 @@ export default function LoginScreen() {
           showsVerticalScrollIndicator={false}
         >
           <View style={[styles.branding, compact && styles.brandingCompact]}>
-            {layout.height < 600 ? null : (
-              <View style={[styles.logo, compact && styles.logoCompact]}>
-                <FontAwesome name="users" size={compact ? 22 : 42} color={colors.onColor} />
-              </View>
-            )}
-            <Text style={[styles.appName, compact && styles.appNameCompact]}>CircuSave</Text>
+            <BrandWordmark size={layout.height < 600 ? 40 : compact ? 52 : 64} showTagline={false} />
             <Text style={[styles.tagline, compact && styles.taglineCompact]}>
               {t('login.tagline')}
             </Text>
@@ -537,17 +533,17 @@ const styles = StyleSheet.create({
     marginBottom: 16,
     ...shadows.medium,
   },
-  appName: { fontSize: 36, fontWeight: '900', color: colors.textStrong },
-  tagline: { fontSize: 16, color: colors.muted, marginTop: 4 },
+  appName: { fontSize: 36, fontWeight: '800', color: colors.textStrong },
+  tagline: { fontSize: 15, color: colors.muted, marginTop: 10 },
   card: {
     backgroundColor: colors.card,
     borderColor: colors.cardBorder,
-    borderRadius: 28,
+    borderRadius: 18,
     borderWidth: 1,
     padding: 24,
     ...shadows.medium,
   },
-  welcome: { fontSize: 25, fontWeight: '900', color: colors.textStrong },
+  welcome: { fontSize: 25, fontWeight: '800', color: colors.textStrong },
   subtitle: { fontSize: 15, color: colors.muted, marginBottom: 20, marginTop: 5 },
   label: {
     fontSize: 14,
@@ -572,7 +568,7 @@ const styles = StyleSheet.create({
   signInButton: {
     alignItems: 'center',
     backgroundColor: colors.primary,
-    borderRadius: 999,
+    borderRadius: 12,
     justifyContent: 'center',
     minHeight: 58,
   },
@@ -584,7 +580,7 @@ const styles = StyleSheet.create({
   logoCompact: { width: 40, height: 40, marginBottom: 6 },
   appNameCompact: { fontSize: 26 },
   taglineCompact: { fontSize: 13, marginTop: 0, textAlign: 'center' },
-  cardCompact: { borderRadius: 20, padding: 14 },
+  cardCompact: { borderRadius: 18, padding: 14 },
   welcomeCompact: { fontSize: 20, marginBottom: 10 },
   subtitleCompact: { fontSize: 14, marginBottom: 10, marginTop: 3 },
   labelCompact: { fontSize: 13, marginBottom: 4, marginTop: 6 },
@@ -593,7 +589,7 @@ const styles = StyleSheet.create({
   signInButtonCompact: { minHeight: 48 },
   createAccountCompact: { justifyContent: 'center', marginTop: 0, minHeight: 44 },
   trustRowCompact: { gap: 8, marginTop: 16 },
-  signInText: { color: colors.onColor, fontSize: 17, fontWeight: '900' },
+  signInText: { color: colors.onColor, fontSize: 17, fontWeight: '800' },
   createAccount: { marginTop: 24, alignItems: 'center' },
   createAccountText: { fontSize: 15, color: colors.muted },
   link: { color: colors.primary, fontWeight: '800' },

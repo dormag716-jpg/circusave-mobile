@@ -125,7 +125,7 @@ const styles = StyleSheet.create({
   title: {
     color: colors.textStrong,
     fontSize: 20,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   pressed: {
     opacity: 0.7,
@@ -198,7 +198,7 @@ const styles = StyleSheet.create({
   contactTitle: {
     color: colors.textStrong,
     fontSize: 18,
-    fontWeight: '900',
+    fontWeight: '800',
     marginTop: 12,
   },
   contactText: {

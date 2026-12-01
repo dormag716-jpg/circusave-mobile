@@ -1192,7 +1192,7 @@ const styles = StyleSheet.create({
   },
   pageTitle: {
     fontSize: 26,
-    fontWeight: '900',
+    fontWeight: '800',
     color: colors.textStrong,
     letterSpacing: -0.4,
   },
@@ -1278,7 +1278,7 @@ const styles = StyleSheet.create({
   },
   panelTitle: {
     fontSize: 18,
-    fontWeight: '900',
+    fontWeight: '800',
     color: colors.textStrong,
     letterSpacing: -0.2,
   },
@@ -1509,7 +1509,7 @@ const styles = StyleSheet.create({
   },
   upgradeTitle: {
     fontSize: 15,
-    fontWeight: '900',
+    fontWeight: '800',
     color: colors.textStrong,
   },
   upgradeBody: {
@@ -1597,7 +1597,7 @@ const styles = StyleSheet.create({
     marginTop: 4,
     minHeight: 48,
     backgroundColor: colors.primary,
-    borderRadius: radii.pill,
+    borderRadius: 12,
     paddingHorizontal: 20,
     paddingVertical: 12,
     flexDirection: 'row',
@@ -1680,7 +1680,7 @@ const styles = StyleSheet.create({
   },
   modalTitle: {
     fontSize: 18,
-    fontWeight: '900',
+    fontWeight: '800',
     color: colors.textStrong,
   },
   modalSubtitle: {
@@ -1691,7 +1691,7 @@ const styles = StyleSheet.create({
   },
   secondaryBtn: {
     minHeight: 48,
-    borderRadius: radii.pill,
+    borderRadius: 12,
     paddingHorizontal: 20,
     paddingVertical: 12,
     flexDirection: 'row',
@@ -1799,7 +1799,7 @@ const styles = StyleSheet.create({
   previewMember: {
     color: colors.textStrong,
     fontSize: 24,
-    fontWeight: '900',
+    fontWeight: '800',
     marginTop: 4,
     letterSpacing: -0.3,
   },
@@ -1846,7 +1846,7 @@ const styles = StyleSheet.create({
   },
   summaryMetricValue: {
     fontSize: 15,
-    fontWeight: '900',
+    fontWeight: '800',
     color: colors.textStrong,
   },
   summaryDivider: {
@@ -1904,7 +1904,7 @@ const styles = StyleSheet.create({
     marginTop: 16,
     marginBottom: 4,
     fontSize: 15,
-    fontWeight: '900',
+    fontWeight: '800',
     color: colors.textStrong,
   },
   sectionHint: {

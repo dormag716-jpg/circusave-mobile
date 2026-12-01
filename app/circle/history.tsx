@@ -119,7 +119,7 @@ const styles = StyleSheet.create({
   title: {
     color: colors.textStrong,
     fontSize: 24,
-    fontWeight: '900',
+    fontWeight: '800',
     marginTop: 2,
   },
   card: {
@@ -138,7 +138,7 @@ const styles = StyleSheet.create({
   cardTitle: {
     color: colors.textStrong,
     fontSize: 18,
-    fontWeight: '900',
+    fontWeight: '800',
     marginBottom: 8,
   },
   body: {
@@ -149,7 +149,7 @@ const styles = StyleSheet.create({
   },
   primaryButton: {
     backgroundColor: colors.primary,
-    borderRadius: radii.pill,
+    borderRadius: 12,
     paddingVertical: 14,
     alignItems: 'center',
     minHeight: 44,

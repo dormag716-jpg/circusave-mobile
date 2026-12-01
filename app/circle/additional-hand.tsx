@@ -163,7 +163,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', justifyContent: 'space-between', gap: 16 },
   label: { color: colors.muted, flex: 1 },
   value: { color: colors.textStrong, fontWeight: '700', textAlign: 'right' },
-  strong: { color: colors.primaryDark, fontWeight: '900' },
+  strong: { color: colors.primaryDark, fontWeight: '800' },
   consentRow: { flexDirection: 'row', gap: 12, alignItems: 'flex-start' },
   checkbox: { width: 22, height: 22, borderRadius: 6, borderWidth: 2, borderColor: colors.primary, alignItems: 'center', justifyContent: 'center' },
   checkboxChecked: { backgroundColor: colors.primary },

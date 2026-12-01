@@ -30,6 +30,7 @@ import {
   updateRegistrationResendAt,
   type RegistrationErrorView,
 } from '@/lib/auth/registrationVerification';
+import { BrandWordmark } from '@/components/BrandHeader';
 import { colors, shadows, spacing } from '@/lib/shared/theme';
 import { useKeyboardReveal } from '@/lib/shared/useKeyboardReveal';
 
@@ -213,9 +214,7 @@ export default function VerifyEmailScreen() {
             showsVerticalScrollIndicator={false}
           >
             <View style={styles.branding}>
-              <View style={styles.logo}>
-                <FontAwesome name="envelope" size={36} color={colors.onColor} />
-              </View>
+              <BrandWordmark size={52} showTagline={false} />
             </View>
 
             <View style={styles.card}>
@@ -321,12 +320,12 @@ const styles = StyleSheet.create({
   card: {
     backgroundColor: colors.card,
     borderColor: colors.cardBorder,
-    borderRadius: 28,
+    borderRadius: 18,
     borderWidth: 1,
     padding: 24,
     ...shadows.medium,
   },
-  title: { fontSize: 25, fontWeight: '900', color: colors.textStrong },
+  title: { fontSize: 25, fontWeight: '800', color: colors.textStrong },
   subtitle: { fontSize: 15, color: colors.muted, marginBottom: 8, marginTop: 6 },
   label: { fontSize: 14, fontWeight: '700', color: colors.text, marginBottom: 8, marginTop: 12 },
   codeInput: {
@@ -350,12 +349,12 @@ const styles = StyleSheet.create({
   primaryButton: {
     alignItems: 'center',
     backgroundColor: colors.primary,
-    borderRadius: 999,
+    borderRadius: 12,
     justifyContent: 'center',
     minHeight: 58,
   },
   disabledButton: { opacity: 0.65 },
-  primaryText: { color: colors.onColor, fontSize: 17, fontWeight: '900' },
+  primaryText: { color: colors.onColor, fontSize: 17, fontWeight: '800' },
   linkButton: { alignItems: 'center', justifyContent: 'center', marginTop: 12, minHeight: 44 },
   linkText: { color: colors.primary, fontSize: 15, fontWeight: '800' },
   linkTextDisabled: { color: colors.subtle },

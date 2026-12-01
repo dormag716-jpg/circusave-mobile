@@ -181,7 +181,7 @@ const styles = StyleSheet.create({
   composerPillFloating: {
     ...shadows.small,
   },
-  composerPillCompact: { borderRadius: 22, minHeight: 48, paddingLeft: 14 },
+  composerPillCompact: { borderRadius: 18, minHeight: 48, paddingLeft: 14 },
   inputCompact: { fontSize: 15, lineHeight: 20, minHeight: 38, paddingBottom: 9, paddingTop: 9 },
   input: {
     flex: 1,

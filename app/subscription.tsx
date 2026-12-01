@@ -640,7 +640,7 @@ const styles = StyleSheet.create({
   // readable and buttons keep their 44 dp or taller tap targets.
   contentCompact: { paddingBottom: 32 },
   topBarCompact: { height: 44 },
-  heroCompact: { borderRadius: 24, marginTop: 4, paddingHorizontal: 18, paddingVertical: 18 },
+  heroCompact: { borderRadius: 18, marginTop: 4, paddingHorizontal: 18, paddingVertical: 18 },
   crownCompact: { width: 34, height: 34, marginBottom: 10, borderRadius: 12 },
   heroTitleCompact: { fontSize: 28, lineHeight: 32, letterSpacing: -0.8 },
   heroCopyCompact: { fontSize: 14, lineHeight: 20, marginTop: 8 },
@@ -676,7 +676,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: 'rgba(107,70,193,0.10)',
+    borderColor: 'rgba(16,46,80,0.10)',
   },
   iconButtonPlaceholder: { width: 44 },
   topTitle: { fontSize: 15, fontWeight: '800', color: colors.textStrong },
@@ -699,9 +699,9 @@ const styles = StyleSheet.create({
     marginBottom: 18,
   },
   eyebrow: {
-    color: colors.premiumLavender,
+    color: colors.premiumAccent,
     fontSize: 11,
-    fontWeight: '900',
+    fontWeight: '800',
     letterSpacing: 1.5,
     marginBottom: 10,
   },
@@ -710,7 +710,7 @@ const styles = StyleSheet.create({
     fontSize: 34,
     lineHeight: 38,
     letterSpacing: -1.2,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   heroCopy: {
     color: 'rgba(255,255,255,0.72)',
@@ -730,7 +730,7 @@ const styles = StyleSheet.create({
     borderColor: colors.primaryBorder,
   },
   statusBannerPending: {
-    backgroundColor: colors.premiumLavenderBadge,
+    backgroundColor: colors.premiumAccentBadge,
   },
   statusBannerCanceled: {
     backgroundColor: colors.card,
@@ -743,7 +743,7 @@ const styles = StyleSheet.create({
   statusBannerTitle: {
     color: colors.primaryDark,
     fontSize: 14,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   statusBannerBody: {
     color: colors.text,

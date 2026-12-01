@@ -90,7 +90,7 @@ export default function CreateCircleGuideScreen() {
   const compact = layout.compact;
 
   return (
-    <SafeAreaView style={styles.screen} edges={['top', 'left', 'right']}>
+    <SafeAreaView style={styles.screen} edges={['left', 'right']}>
       <ScrollView
         contentContainerStyle={[
           styles.content,
@@ -238,7 +238,7 @@ const styles = StyleSheet.create({
   title: {
     color: colors.textStrong,
     fontSize: 32,
-    fontWeight: '900',
+    fontWeight: '800',
     textAlign: 'center',
   },
   subtitle: {
@@ -267,7 +267,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   planNoteStrong: {
-    fontWeight: '900',
+    fontWeight: '800',
   },
   benefits: {
     gap: 16,
@@ -304,7 +304,7 @@ const styles = StyleSheet.create({
   primaryButtonText: {
     color: colors.onColor,
     fontSize: 18,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   pressed: {
     opacity: 0.9,
@@ -334,7 +334,7 @@ const styles = StyleSheet.create({
   },
   limitTitle: {
     fontSize: 20,
-    fontWeight: '900',
+    fontWeight: '800',
     color: colors.textStrong,
     marginBottom: 8,
   },
@@ -349,7 +349,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primary,
     paddingVertical: 14,
     paddingHorizontal: 32,
-    borderRadius: radii.pill,
+    borderRadius: 12,
     width: '100%',
     alignItems: 'center',
     marginBottom: 10,

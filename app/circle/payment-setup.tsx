@@ -427,7 +427,7 @@ const styles = StyleSheet.create({
   },
   headerCopy: { flex: 1 },
   kicker: { fontSize: 12, fontWeight: '700', color: colors.muted, textTransform: 'uppercase', letterSpacing: 0.5 },
-  title: { fontSize: 22, fontWeight: '900', color: colors.textStrong, marginTop: 2 },
+  title: { fontSize: 22, fontWeight: '800', color: colors.textStrong, marginTop: 2 },
 
   explainerCard: {
     flexDirection: 'row',
@@ -531,7 +531,7 @@ const styles = StyleSheet.create({
 
   saveButton: {
     backgroundColor: colors.primary,
-    borderRadius: radii.pill,
+    borderRadius: 12,
     paddingVertical: 18,
     flexDirection: 'row',
     alignItems: 'center',
@@ -539,5 +539,5 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   saveButtonDisabled: { opacity: 0.6 },
-  saveButtonText: { color: colors.onColor, fontSize: 17, fontWeight: '900' },
+  saveButtonText: { color: colors.onColor, fontSize: 17, fontWeight: '800' },
 });

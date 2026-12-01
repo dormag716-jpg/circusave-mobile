@@ -148,7 +148,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: colors.card,
     borderColor: colors.cardBorder,
-    borderRadius: radii.pill,
+    borderRadius: 12,
     borderWidth: 1,
     justifyContent: 'center',
     minHeight: 48,
