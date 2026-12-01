@@ -188,6 +188,7 @@
     "circleFallback": "Circle",
     "explainer": "Tell members how to send their regular contribution outside CircuSave. They see this when a payment is due. CircuSave does not send this money.",
     "externalPaymentDisclosure": "CircuSave does not hold, move, or transfer the payment. The member reports an external payment. Organizer confirmation is required.",
+    "addNote": "Add a note",
     "fieldLabel": "How should members pay you?",
     "placeholder": "For example: Zelle: organizer@email.com",
     "examples": "Quick-fill examples",
