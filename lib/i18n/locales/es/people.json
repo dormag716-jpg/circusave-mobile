@@ -166,6 +166,7 @@
     "confirmUnclaimed": "Confirma que gestionarás las manos sin reclamar o comparte primero sus invitaciones.",
     "startedTitle": "Círculo iniciado",
     "startedBody": "Los aportes están activos y el orden de pagos está bloqueado.",
+    "startedLateBody": "La fecha de inicio prevista ya pasó, así que el calendario comienza hoy.",
     "errorTitle": "No se pudo iniciar el círculo",
     "unclaimedTitle": "Manos sin reclamar",
     "unclaimedBody_one": "{{count}} mano planificada no tiene un miembro conectado. Puedes compartir una invitación o gestionar esta posición.",

@@ -38,6 +38,7 @@ import {
 import { googleSignInMessageKey } from '@/lib/auth/googleSignInOutcome';
 import { LEGAL_VERSIONS } from '@/lib/shared/legal';
 import { postAuthHrefFromUrl } from '@/lib/platform/navigation';
+import { BrandWordmark } from '@/components/BrandHeader';
 import { colors, shadows, spacing } from '@/lib/shared/theme';
 import { useKeyboardReveal } from '@/lib/shared/useKeyboardReveal';
 
@@ -349,9 +350,7 @@ export default function CreateAccountScreen() {
           </Pressable>
 
           <View style={styles.header}>
-            <View style={styles.logo}>
-              <FontAwesome name="user-plus" size={36} color={colors.onColor} />
-            </View>
+            <BrandWordmark size={52} showTagline={false} style={{ marginBottom: 16 }} />
             <Text style={styles.title}>{t('create.title')}</Text>
             <Text style={styles.subtitle}>
               {t('create.subtitle')}
@@ -780,7 +779,7 @@ const styles = StyleSheet.create({
   title: {
     color: colors.textStrong,
     fontSize: 30,
-    fontWeight: '900',
+    fontWeight: '800',
     textAlign: 'center',
   },
   subtitle: {
@@ -794,7 +793,7 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
     backgroundColor: colors.primarySoft,
     borderColor: colors.primaryBorder,
-    borderRadius: 22,
+    borderRadius: 18,
     borderWidth: 1,
     flexDirection: 'row',
     gap: 14,
@@ -814,14 +813,14 @@ const styles = StyleSheet.create({
   guideEyebrow: {
     color: colors.primary,
     fontSize: 12,
-    fontWeight: '900',
+    fontWeight: '800',
     letterSpacing: 0.7,
     textTransform: 'uppercase',
   },
   guideTitle: {
     color: colors.textStrong,
     fontSize: 19,
-    fontWeight: '900',
+    fontWeight: '800',
     marginTop: 3,
   },
   guideText: {
@@ -844,7 +843,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     width: 20,
   },
-  guideStepNumberText: { color: colors.onColor, fontSize: 11, fontWeight: '900' },
+  guideStepNumberText: { color: colors.onColor, fontSize: 11, fontWeight: '800' },
   guideStepNumberTextPending: { color: colors.primary },
   guideStepNumberPending: {
     backgroundColor: colors.card,
@@ -864,7 +863,7 @@ const styles = StyleSheet.create({
   sectionCard: {
     backgroundColor: colors.card,
     borderColor: colors.cardBorder,
-    borderRadius: 24,
+    borderRadius: 18,
     borderWidth: 1,
     marginBottom: 16,
     padding: 20,
@@ -887,14 +886,14 @@ const styles = StyleSheet.create({
   sectionEyebrow: {
     color: colors.primary,
     fontSize: 11,
-    fontWeight: '900',
+    fontWeight: '800',
     letterSpacing: 0.7,
     textTransform: 'uppercase',
   },
   sectionTitle: {
     color: colors.textStrong,
     fontSize: 19,
-    fontWeight: '900',
+    fontWeight: '800',
     marginTop: 2,
   },
   sectionDescription: {
@@ -928,13 +927,13 @@ const styles = StyleSheet.create({
   primaryButton: {
     alignItems: 'center',
     backgroundColor: colors.primary,
-    borderRadius: 999,
+    borderRadius: 12,
     justifyContent: 'center',
     marginTop: 28,
     minHeight: 58,
   },
   disabledButton: { opacity: 0.65 },
-  primaryButtonText: { color: colors.onColor, fontSize: 17, fontWeight: '900' },
+  primaryButtonText: { color: colors.onColor, fontSize: 17, fontWeight: '800' },
   stepActions: {
     flexDirection: 'row',
     gap: 10,
@@ -947,7 +946,7 @@ const styles = StyleSheet.create({
   secondaryButton: {
     alignItems: 'center',
     borderColor: colors.cardBorder,
-    borderRadius: 999,
+    borderRadius: 12,
     borderWidth: 1,
     flex: 0.7,
     justifyContent: 'center',

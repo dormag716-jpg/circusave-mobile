@@ -948,7 +948,7 @@ const styles = StyleSheet.create({
   inlineErrorRetry: {
     color: colors.primary,
     fontSize: 13,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   handRow: {
     borderColor: colors.cardBorder,
@@ -1018,7 +1018,7 @@ const styles = StyleSheet.create({
   title: {
     color: colors.textStrong,
     fontSize: 30,
-    fontWeight: '900',
+    fontWeight: '800',
     marginTop: 2,
   },
   amountCard: {
@@ -1029,17 +1029,17 @@ const styles = StyleSheet.create({
   cardLabel: {
     color: colors.muted,
     fontSize: 13,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   amountLabel: {
     color: colors.primaryBorder,
     fontSize: 13,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   amountText: {
     color: colors.onColor,
     fontSize: 46,
-    fontWeight: '900',
+    fontWeight: '800',
     marginTop: 8,
   },
   amountBody: {
@@ -1081,7 +1081,7 @@ const styles = StyleSheet.create({
   cardTitle: {
     color: colors.text,
     fontSize: 20,
-    fontWeight: '900',
+    fontWeight: '800',
     marginTop: 4,
   },
   reviewCard: {
@@ -1104,7 +1104,7 @@ const styles = StyleSheet.create({
     color: colors.text,
     flex: 1,
     fontSize: 18,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   reviewRow: {
     borderBottomColor: colors.cardBorder,
@@ -1114,12 +1114,12 @@ const styles = StyleSheet.create({
   reviewLabel: {
     color: colors.muted,
     fontSize: 12,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   reviewValue: {
     color: colors.text,
     fontSize: 15,
-    fontWeight: '900',
+    fontWeight: '800',
     marginTop: 4,
   },
   railCard: {
@@ -1135,7 +1135,7 @@ const styles = StyleSheet.create({
   railTitle: {
     color: colors.text,
     fontSize: 18,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   railBody: {
     color: colors.muted,
@@ -1155,7 +1155,7 @@ const styles = StyleSheet.create({
   instructionsTitle: {
     color: colors.primaryDark,
     fontSize: 13,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   instructionsText: {
     color: colors.text,
@@ -1271,7 +1271,7 @@ const styles = StyleSheet.create({
   statusTitle: {
     color: colors.text,
     fontSize: 18,
-    fontWeight: '900',
+    fontWeight: '800',
     marginTop: 12,
   },
   statusText: {

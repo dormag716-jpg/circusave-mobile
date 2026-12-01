@@ -13,6 +13,7 @@ import { resetAssistantFabPlacement } from '@/lib/assistant/assistantFabStore';
 import { resetNavigationToLogin } from '@/lib/auth/authBoundary';
 import { useAuthSession } from '@/lib/auth/authContext';
 import { useEntitlements } from '@/lib/billing/entitlementsContext';
+import { paidPlanNameKey } from '@/lib/billing/planName';
 import { getCircles, getLinkedAccounts, type BackendLinkedAccount } from '@/lib/api';
 import { isOpenOrganizerCircle } from '@/lib/payments/organizerCircles';
 import { logClientError } from '@/lib/platform/errorLogging';
@@ -30,9 +31,9 @@ import {
 import { colors, radii } from '@/lib/shared/theme';
 
 export default function SettingsScreen() {
-  const { i18n, t } = useTranslation(['settings', 'navigation']);
+  const { i18n, t } = useTranslation(['settings', 'navigation', 'subscription']);
   const { session, signOut } = useAuthSession();
-  const { isPremium, hasCapability } = useEntitlements();
+  const { isPremium, hasCapability, entitlements } = useEntitlements();
   const contributionPaymentsEnabled = hasCapability(
     'contributionPaymentsEnabled',
   );
@@ -99,12 +100,13 @@ export default function SettingsScreen() {
   const displayName = session?.user.name ?? t('settings:title');
   const email = session?.user.email ?? t('settings:connectedSession');
   const reliabilityScore = session?.user.reliabilityScore;
+  const planName = t(`subscription:${paidPlanNameKey(entitlements.tier)}`);
   const subscriptionSubtitle = isPremium
-    ? t('settings:organizerProActive')
+    ? t('settings:planActive', { plan: planName })
     : t('settings:freePlanUpgrade');
 
   return (
-    <SafeAreaView style={styles.screen} edges={['top']}>
+    <SafeAreaView style={styles.screen} edges={['left', 'right']}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
 
         {/* Profile Header */}
@@ -123,7 +125,7 @@ export default function SettingsScreen() {
                 {isPremium ? (
                   <View style={styles.premiumBadge}>
                     <FontAwesome name="star" size={10} color={colors.onColor} style={{ marginRight: 4 }} />
-                    <Text style={styles.premiumBadgeText}>{t('settings:organizerProBadge')}</Text>
+                    <Text style={styles.premiumBadgeText}>{planName}</Text>
                   </View>
                 ) : null}
               </View>
@@ -253,7 +255,7 @@ export default function SettingsScreen() {
             icon="star"
             title={t('settings:subscription')}
             subtitle={subscriptionSubtitle}
-            badge={isPremium ? t('settings:organizerProBadge') : undefined}
+            badge={isPremium ? planName : undefined}
             onPress={() => router.push('/subscription')}
             isLast
           />
@@ -577,7 +579,7 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     marginBottom: 2,
   },
-  name: { fontSize: 22, fontWeight: '900', color: colors.textStrong },
+  name: { fontSize: 22, fontWeight: '800', color: colors.textStrong },
   premiumBadge: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -589,7 +591,7 @@ const styles = StyleSheet.create({
   premiumBadgeText: {
     color: colors.onColor,
     fontSize: 9,
-    fontWeight: '900',
+    fontWeight: '800',
     letterSpacing: 0.8,
   },
   email: { color: colors.muted, fontSize: 14, marginBottom: 12 },
@@ -709,7 +711,7 @@ const styles = StyleSheet.create({
 
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(15, 23, 42, 0.6)',
+    backgroundColor: 'rgba(16, 46, 80, 0.6)',
     justifyContent: 'flex-end',
   },
   modalContent: {

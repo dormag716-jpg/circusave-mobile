@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
   title: {
     color: colors.textStrong,
     fontSize: 28,
-    fontWeight: '900',
+    fontWeight: '800',
     marginBottom: 8,
   },
   subtitle: {

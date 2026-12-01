@@ -181,7 +181,7 @@ const styles = StyleSheet.create({
   title: {
     color: colors.textStrong,
     fontSize: 28,
-    fontWeight: '900',
+    fontWeight: '800',
     marginTop: 18,
     textAlign: 'center',
   },
@@ -195,7 +195,7 @@ const styles = StyleSheet.create({
   optionsCard: {
     backgroundColor: colors.card,
     borderColor: colors.cardBorder,
-    borderRadius: 22,
+    borderRadius: 18,
     borderWidth: 1,
     marginTop: 28,
     overflow: 'hidden',
@@ -235,7 +235,7 @@ const styles = StyleSheet.create({
   },
   selectedOptionLabel: {
     color: colors.primaryDark,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   unselectedCircle: {
     borderColor: colors.cardBorder,

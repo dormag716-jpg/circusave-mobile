@@ -425,7 +425,7 @@ const styles = StyleSheet.create({
   },
   heroTitle: {
     fontSize: 24,
-    fontWeight: '900',
+    fontWeight: '800',
     color: colors.textStrong,
     marginBottom: 8,
     textAlign: 'center',

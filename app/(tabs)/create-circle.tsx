@@ -29,7 +29,7 @@ type BenefitIcon = React.ComponentProps<typeof FontAwesome>['name'];
 export default function CreateCircleGuideScreen() {
   const { t } = useTranslation('createCircle');
   const { session } = useAuthSession();
-  const { planTier } = useEntitlements();
+  const { planTier, entitlements } = useEntitlements();
   const token = session?.session.token;
 
   const [circles, setCircles] = useState<BackendCircleSummary[]>([]);
@@ -71,6 +71,7 @@ export default function CreateCircleGuideScreen() {
     circles,
     organizerRoleOrTier: planTier,
     organizerOwnedOnly: true,
+    maxOpenCircles: entitlements.capabilities.maxOpenCircles,
   });
   const hasReachedLimit = shouldShowCreateTabLimitCard({
     hasSnapshot,
@@ -90,7 +91,7 @@ export default function CreateCircleGuideScreen() {
   const compact = layout.compact;
 
   return (
-    <SafeAreaView style={styles.screen} edges={['top', 'left', 'right']}>
+    <SafeAreaView style={styles.screen} edges={['left', 'right']}>
       <ScrollView
         contentContainerStyle={[
           styles.content,
@@ -132,8 +133,14 @@ export default function CreateCircleGuideScreen() {
             <View style={styles.limitIcon}>
               <FontAwesome name="lock" size={24} color={colors.warning} />
             </View>
-            <Text style={styles.limitTitle}>{t('landing.limitTitle')}</Text>
-            <Text style={styles.limitText}>{t('landing.limitMessage')}</Text>
+            <Text style={styles.limitTitle}>
+              {planTier === 'premium' ? t('landing.limitTitlePaid') : t('landing.limitTitle')}
+            </Text>
+            <Text style={styles.limitText}>
+              {planTier === 'premium'
+                ? t('landing.limitMessagePaid', { count: openCap.maxOpenCircles ?? 0 })
+                : t('landing.limitMessage')}
+            </Text>
             {existingId ? (
               <Pressable
                 style={styles.upgradeButton}
@@ -238,7 +245,7 @@ const styles = StyleSheet.create({
   title: {
     color: colors.textStrong,
     fontSize: 32,
-    fontWeight: '900',
+    fontWeight: '800',
     textAlign: 'center',
   },
   subtitle: {
@@ -267,7 +274,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   planNoteStrong: {
-    fontWeight: '900',
+    fontWeight: '800',
   },
   benefits: {
     gap: 16,
@@ -304,7 +311,7 @@ const styles = StyleSheet.create({
   primaryButtonText: {
     color: colors.onColor,
     fontSize: 18,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   pressed: {
     opacity: 0.9,
@@ -334,7 +341,7 @@ const styles = StyleSheet.create({
   },
   limitTitle: {
     fontSize: 20,
-    fontWeight: '900',
+    fontWeight: '800',
     color: colors.textStrong,
     marginBottom: 8,
   },
@@ -349,7 +356,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primary,
     paddingVertical: 14,
     paddingHorizontal: 32,
-    borderRadius: radii.pill,
+    borderRadius: 12,
     width: '100%',
     alignItems: 'center',
     marginBottom: 10,

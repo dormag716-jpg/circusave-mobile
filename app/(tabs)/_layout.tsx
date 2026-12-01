@@ -1,17 +1,38 @@
 import React from 'react';
-import FontAwesome from '@expo/vector-icons/FontAwesome';
+import Feather from '@expo/vector-icons/Feather';
 import { Tabs } from 'expo-router';
-import { Platform } from 'react-native';
+import { Platform, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { BrandHeader } from '@/components/BrandHeader';
 import { colors } from '@/lib/shared/theme';
 
-// You can explore the built-in icon families and icons on the web at https://icons.expo.fyi/
+// Feather has the same outline style as the lucide icons the website previews use.
 function TabBarIcon(props: {
-  name: React.ComponentProps<typeof FontAwesome>['name'];
+  name: React.ComponentProps<typeof Feather>['name'];
   color: string;
+  focused: boolean;
 }) {
-  return <FontAwesome size={24} {...props} />;
+  return (
+    <Feather
+      size={22}
+      name={props.name}
+      color={props.color}
+      style={props.focused ? { textShadowColor: props.color, textShadowRadius: 0.6 } : undefined}
+    />
+  );
+}
+
+/** Brand bar shown above every tab screen (logo, wordmark, signed-in name). */
+function TabBrandHeader() {
+  const insets = useSafeAreaInsets();
+  return (
+    <View style={{ backgroundColor: colors.card, paddingTop: insets.top }}>
+      <BrandHeader />
+    </View>
+  );
 }
 
 export default function TabLayout() {
@@ -25,7 +46,7 @@ export default function TabLayout() {
           maxWidth: Platform.OS === 'web' ? 520 : undefined,
           width: '100%',
         },
-        tabBarActiveTintColor: colors.primary,
+        tabBarActiveTintColor: colors.accentText,
         tabBarInactiveTintColor: colors.muted,
         tabBarLabelPosition: 'below-icon',
         tabBarStyle: {
@@ -40,10 +61,11 @@ export default function TabLayout() {
         },
         tabBarLabelStyle: {
           fontSize: 11,
-          fontWeight: '700',
+          fontWeight: '600',
           lineHeight: 14,
         },
-        headerShown: false,
+        headerShown: true,
+        header: () => <TabBrandHeader />,
       }}>
       <Tabs.Screen
         name="index"
@@ -55,35 +77,35 @@ export default function TabLayout() {
         name="dashboard"
         options={{
           title: t('dashboard'),
-          tabBarIcon: ({ color }) => <TabBarIcon name="home" color={color} />,
+          tabBarIcon: ({ color, focused }) => <TabBarIcon name="home" color={color} focused={focused} />,
         }}
       />
       <Tabs.Screen
         name="circles"
         options={{
           title: t('circles'),
-          tabBarIcon: ({ color }) => <TabBarIcon name="users" color={color} />,
+          tabBarIcon: ({ color, focused }) => <TabBarIcon name="users" color={color} focused={focused} />,
         }}
       />
       <Tabs.Screen
         name="create-circle"
         options={{
           title: t('create'),
-          tabBarIcon: ({ color }) => <TabBarIcon name="plus-circle" color={color} />,
+          tabBarIcon: ({ color, focused }) => <TabBarIcon name="plus-circle" color={color} focused={focused} />,
         }}
       />
       <Tabs.Screen
         name="activity"
         options={{
           title: t('activity'),
-          tabBarIcon: ({ color }) => <TabBarIcon name="list-alt" color={color} />,
+          tabBarIcon: ({ color, focused }) => <TabBarIcon name="activity" color={color} focused={focused} />,
         }}
       />
       <Tabs.Screen
         name="settings"
         options={{
           title: t('settings'),
-          tabBarIcon: ({ color }) => <TabBarIcon name="cog" color={color} />,
+          tabBarIcon: ({ color, focused }) => <TabBarIcon name="settings" color={color} focused={focused} />,
         }}
       />
     </Tabs>

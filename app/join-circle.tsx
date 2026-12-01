@@ -435,7 +435,7 @@ const sty = StyleSheet.create({
   },
   heroTitle: {
     fontSize: 28,
-    fontWeight: '900',
+    fontWeight: '800',
     color: colors.textStrong,
     marginBottom: 8,
   },
@@ -448,7 +448,7 @@ const sty = StyleSheet.create({
   },
   card: {
     backgroundColor: colors.card,
-    borderRadius: 20,
+    borderRadius: 18,
     padding: 20,
     borderWidth: 1,
     borderColor: `${colors.primary}20`,
@@ -493,7 +493,7 @@ const sty = StyleSheet.create({
   hint: { fontSize: 13, color: colors.muted, marginTop: 10 },
   previewCard: {
     backgroundColor: colors.card,
-    borderRadius: 20,
+    borderRadius: 18,
     padding: 20,
     borderWidth: 1,
     borderColor: `${colors.primary}20`,
@@ -518,7 +518,7 @@ const sty = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  previewName: { fontSize: 18, fontWeight: '900', color: colors.textStrong },
+  previewName: { fontSize: 18, fontWeight: '800', color: colors.textStrong },
   previewOrg: { fontSize: 13, color: colors.muted, marginTop: 2 },
   badge: {
     backgroundColor: colors.successSoft,
@@ -552,7 +552,7 @@ const sty = StyleSheet.create({
   },
   statVal: {
     fontSize: 16,
-    fontWeight: '900',
+    fontWeight: '800',
     color: colors.textStrong,
     marginTop: 2,
   },
@@ -606,10 +606,10 @@ const sty = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  joinTxt: { color: colors.onColor, fontSize: 17, fontWeight: '900' },
+  joinTxt: { color: colors.onColor, fontSize: 17, fontWeight: '800' },
   success: {
     backgroundColor: colors.card,
-    borderRadius: 20,
+    borderRadius: 18,
     padding: 28,
     borderWidth: 1,
     borderColor: colors.successBorder,
@@ -630,7 +630,7 @@ const sty = StyleSheet.create({
   },
   sucTitle: {
     fontSize: 22,
-    fontWeight: '900',
+    fontWeight: '800',
     color: colors.successText,
     marginBottom: 8,
   },
@@ -653,7 +653,7 @@ const sty = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 12,
   },
-  doneTxt: { color: colors.onColor, fontSize: 16, fontWeight: '900' },
+  doneTxt: { color: colors.onColor, fontSize: 16, fontWeight: '800' },
   anotherBtn: { paddingVertical: 12 },
   anotherTxt: { color: colors.primary, fontSize: 15, fontWeight: '700' },
   authNudge: { alignItems: 'center', gap: 12, paddingTop: 16 },

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
+  Linking,
   Platform,
   Pressable,
   ScrollView,
@@ -14,9 +15,11 @@ import {
 import Animated, { FadeInUp } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
+import { paidPlanNameKey } from '@/lib/billing/planName';
 
 import { TierPlansSection } from '@/components/subscription/TierPlansSection';
 import { useAuthSession } from '@/lib/auth/authContext';
+import { useAppleBilling } from '@/lib/billing/useAppleBilling';
 import { useEntitlements } from '@/lib/billing/entitlementsContext';
 import {
   getAndroidApplicationPackage,
@@ -33,6 +36,8 @@ import { formatLongDate } from '@/lib/i18n/formatters';
 import { CONTENT_MAX_WIDTH } from '@/lib/shared/responsive';
 import { colors, shadows } from '@/lib/shared/theme';
 import { useLayoutMetrics } from '@/lib/shared/useLayoutMetrics';
+
+const APPLE_SUBSCRIPTIONS_URL = 'https://apps.apple.com/account/subscriptions';
 
 export default function SubscriptionScreen() {
   const { t, i18n } = useTranslation(['subscription', 'common']);
@@ -55,6 +60,23 @@ export default function SubscriptionScreen() {
   const isAndroid = Platform.OS === 'android';
   const isIos = Platform.OS === 'ios';
   const isWeb = Platform.OS === 'web';
+  const apple = useAppleBilling({
+    enabled: isIos && authStatus === 'authenticated',
+    token,
+    refreshEntitlements,
+  });
+  const appleState = apple.state;
+  const appleBusy = [
+    'loading',
+    'purchasing',
+    'pending',
+    'verifying',
+    'restoring',
+  ].includes(appleState.status);
+  const appleReady =
+    appleState.status === 'ready' ||
+    appleState.status === 'succeeded' ||
+    (appleState.status === 'failed' && appleState.operation !== 'initialize');
   const [action, setAction] = useState<'manage' | null>(null);
   const playOperationLocked = useRef(false);
 
@@ -104,6 +126,7 @@ export default function SubscriptionScreen() {
     (playState.status === 'ready' ||
       playState.status === 'succeeded' ||
       playState.status === 'failed');
+  const activePlanName = t(paidPlanNameKey(entitlements.tier));
   const dateLine = isPremium ? subscriptionDateLine(entitlements) : null;
   // Only a Google Play subscription can be managed in Google Play. Stripe and
   // admin-granted access get no provider-management control.
@@ -197,6 +220,60 @@ export default function SubscriptionScreen() {
     }
   }
 
+  const appleStatusMessage = (() => {
+    if (!isIos) return null;
+    switch (appleState.status) {
+      case 'idle':
+      case 'disabled':
+        return { title: t('iosUnavailableTitle'), body: t('iosUnavailableBody'), tone: 'neutral' as const };
+      case 'unsupported':
+        return { title: t('playUnavailableTitle'), body: t('iosUnsupportedBody'), tone: 'error' as const };
+      case 'loading':
+        return { title: t('iosLoadingTitle'), body: t('iosLoadingBody'), tone: 'pending' as const };
+      case 'purchasing':
+        return { title: t('iosPurchasingTitle'), body: t('iosPurchasingBody'), tone: 'pending' as const };
+      case 'pending':
+        return { title: t('iosPendingTitle'), body: t('iosPendingBody'), tone: 'pending' as const };
+      case 'verifying':
+        return { title: t('iosVerifyingTitle'), body: t('iosVerifyingBody'), tone: 'pending' as const };
+      case 'restoring':
+        return { title: t('iosRestoringTitle'), body: t('iosRestoringBody'), tone: 'pending' as const };
+      case 'succeeded': {
+        if (appleState.operation === 'restore') {
+          const none = (appleState.restored ?? 0) === 0;
+          return {
+            title: none ? t('iosRestoreNoneTitle') : t('iosRestoreSucceededTitle'),
+            body: none ? t('iosRestoreNoneBody') : t('iosRestoreSucceededBody'),
+            tone: 'success' as const,
+          };
+        }
+        return { title: t('iosSucceededTitle'), body: t('iosSucceededBody'), tone: 'success' as const };
+      }
+      case 'failed':
+        return {
+          title:
+            appleState.operation === 'initialize'
+              ? t('iosLoadFailedTitle')
+              : t('iosFailedTitle'),
+          body:
+            appleState.code === 'product_configuration_unavailable' ||
+            appleState.code === 'status_failed'
+              ? t('iosProductsUnavailableBody')
+              : appleState.code === 'verification_failed' ||
+                  appleState.code === 'verification_not_entitled'
+                ? t('iosVerificationFailedBody')
+                : t('iosFailedBody'),
+          tone: 'error' as const,
+        };
+      case 'ready':
+        return appleState.outcome === 'canceled'
+          ? { title: t('iosCanceledTitle'), body: t('iosCanceledBody'), tone: 'neutral' as const }
+          : null;
+      default:
+        return null;
+    }
+  })();
+
   const playStatusMessage = (() => {
     if (!isAndroid) return null;
     if (playState.status === 'disabled') {
@@ -260,7 +337,7 @@ export default function SubscriptionScreen() {
           ? t('playRestoreNoneTitle')
           : playState.operation === 'restore'
             ? t('playRestoreSucceededTitle')
-            : t('playSucceededTitle'),
+            : t('planActive', { plan: activePlanName }),
         body: noPurchases
           ? t('playRestoreNoneBody')
           : playState.operation === 'restore'
@@ -286,6 +363,17 @@ export default function SubscriptionScreen() {
     }
     return null;
   })();
+
+  // An account that already has a paid plan sees the green "active" card below.
+  // Hide the neutral "coming soon" note and the unavailable error so the two do
+  // not contradict each other. Progress and result messages still show.
+  const hidePurchaseUnavailableNote =
+    isPremium && (playState.status === 'disabled' || playState.status === 'unsupported');
+  const statusMessage = isIos
+    ? appleStatusMessage
+    : hidePurchaseUnavailableNote
+      ? null
+      : playStatusMessage;
 
   return (
     <View style={styles.screen}>
@@ -337,27 +425,6 @@ export default function SubscriptionScreen() {
             </Text>
           </Animated.View>
 
-          {isIos && !isPremium ? (
-            <View
-              style={[styles.statusBanner, styles.statusBannerCanceled]}
-              accessibilityLiveRegion="polite"
-            >
-              <FontAwesome
-                name="info-circle"
-                size={17}
-                color={colors.primaryDark}
-              />
-              <View style={styles.statusBannerText}>
-                <Text style={styles.statusBannerTitle}>
-                  {t('iosUnavailableTitle')}
-                </Text>
-                <Text style={styles.statusBannerBody}>
-                  {t('iosUnavailableBody')}
-                </Text>
-              </View>
-            </View>
-          ) : null}
-
           {isWeb && !isPremium ? (
             <View
               style={[styles.statusBanner, styles.statusBannerCanceled]}
@@ -379,30 +446,30 @@ export default function SubscriptionScreen() {
             </View>
           ) : null}
 
-          {playStatusMessage ? (
+          {statusMessage ? (
             <View
               style={[
                 styles.statusBanner,
-                playStatusMessage.tone === 'pending' &&
+                statusMessage.tone === 'pending' &&
                   styles.statusBannerPending,
-                playStatusMessage.tone === 'neutral' &&
+                statusMessage.tone === 'neutral' &&
                   styles.statusBannerCanceled,
-                playStatusMessage.tone === 'error' && styles.playStatusError,
+                statusMessage.tone === 'error' && styles.playStatusError,
               ]}
               accessibilityLiveRegion="polite"
             >
-              {playStatusMessage.tone === 'pending' ? (
+              {statusMessage.tone === 'pending' ? (
                 <ActivityIndicator color={colors.primaryDark} />
               ) : (
                 <FontAwesome
                   name={
-                    playStatusMessage.tone === 'success'
+                    statusMessage.tone === 'success'
                       ? 'check-circle'
                       : 'info-circle'
                   }
                   size={17}
                   color={
-                    playStatusMessage.tone === 'error'
+                    statusMessage.tone === 'error'
                       ? colors.dangerText
                       : colors.primaryDark
                   }
@@ -410,10 +477,10 @@ export default function SubscriptionScreen() {
               )}
               <View style={styles.statusBannerText}>
                 <Text style={styles.statusBannerTitle}>
-                  {playStatusMessage.title}
+                  {statusMessage.title}
                 </Text>
                 <Text style={styles.statusBannerBody}>
-                  {playStatusMessage.body}
+                  {statusMessage.body}
                 </Text>
               </View>
             </View>
@@ -433,7 +500,7 @@ export default function SubscriptionScreen() {
                 <Text style={styles.statusBannerTitle}>
                   {entitlements.subscriptionStatus === 'trialing'
                     ? t('trialActive')
-                    : t('active')}
+                    : t('planActive', { plan: activePlanName })}
                 </Text>
                 <Text style={styles.statusBannerBody}>
                   {entitlements.cancelAtPeriodEnd
@@ -455,8 +522,9 @@ export default function SubscriptionScreen() {
           ) : null}
 
           <TierPlansSection
-            tierPlans={tierPlans ?? {}}
+            tierPlans={(isIos ? apple.plans : tierPlans) ?? {}}
             currentTier={entitlements.tier}
+            currentPeriod={entitlements.billingPeriod}
             pendingTier={entitlements.pendingTier}
             pendingDateLabel={
               entitlements.pendingTierStartsAt
@@ -466,19 +534,57 @@ export default function SubscriptionScreen() {
                   )
                 : null
             }
-            busy={playBusy}
-            canPurchase={playState.status === 'ready'}
+            busy={isIos ? appleBusy : playBusy}
+            canPurchase={isIos ? appleState.status === 'ready' : playState.status === 'ready'}
             periodLabel={formatPlayPeriod}
-            onPurchase={(key) => void startTierPurchase(key)}
+            onPurchase={(key) =>
+              isIos ? void apple.purchase(key) : void startTierPurchase(key)
+            }
             onManage={
               isGooglePlayEntitlement
                 ? () => void openGooglePlayManagement()
+                : isIos && entitlements.source === 'apple'
+                  ? () => void Linking.openURL(APPLE_SUBSCRIPTIONS_URL)
+                  : undefined
+            }
+            manageLabel={
+              isIos && entitlements.source === 'apple'
+                ? t('tierManageApple')
                 : undefined
             }
+            upgradeNote={isIos ? t('tierUpgradeNoteApple') : undefined}
             unavailableNote={
-              isAndroid && playState.status !== 'disabled' ? undefined : null
+              (isAndroid && playState.status !== 'disabled') ||
+              (isIos && appleState.status !== 'disabled')
+                ? undefined
+                : null
             }
           />
+          {isIos && Object.keys(apple.plans).length > 0 ? (
+            <Pressable
+              style={[styles.restoreButton, !appleReady && styles.buttonDisabled]}
+              onPress={() => void apple.restore()}
+              disabled={!appleReady}
+              accessibilityRole="button"
+              accessibilityLabel={t('playRestore')}
+              accessibilityState={{ disabled: !appleReady }}
+            >
+              <Text style={styles.restoreButtonText}>{t('playRestore')}</Text>
+            </Pressable>
+          ) : null}
+          {isIos &&
+          appleState.status === 'failed' &&
+          appleState.operation === 'initialize' &&
+          appleState.retryable ? (
+            <Pressable
+              style={styles.restoreButton}
+              onPress={() => void apple.reload()}
+              accessibilityRole="button"
+              accessibilityLabel={t('playTryAgain')}
+            >
+              <Text style={styles.restoreButtonText}>{t('playTryAgain')}</Text>
+            </Pressable>
+          ) : null}
           {playPlans ? (
             <Pressable
               style={[
@@ -543,7 +649,7 @@ const styles = StyleSheet.create({
   // readable and buttons keep their 44 dp or taller tap targets.
   contentCompact: { paddingBottom: 32 },
   topBarCompact: { height: 44 },
-  heroCompact: { borderRadius: 24, marginTop: 4, paddingHorizontal: 18, paddingVertical: 18 },
+  heroCompact: { borderRadius: 18, marginTop: 4, paddingHorizontal: 18, paddingVertical: 18 },
   crownCompact: { width: 34, height: 34, marginBottom: 10, borderRadius: 12 },
   heroTitleCompact: { fontSize: 28, lineHeight: 32, letterSpacing: -0.8 },
   heroCopyCompact: { fontSize: 14, lineHeight: 20, marginTop: 8 },
@@ -579,7 +685,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: 'rgba(107,70,193,0.10)',
+    borderColor: 'rgba(16,46,80,0.10)',
   },
   iconButtonPlaceholder: { width: 44 },
   topTitle: { fontSize: 15, fontWeight: '800', color: colors.textStrong },
@@ -602,9 +708,9 @@ const styles = StyleSheet.create({
     marginBottom: 18,
   },
   eyebrow: {
-    color: colors.premiumLavender,
+    color: colors.premiumAccent,
     fontSize: 11,
-    fontWeight: '900',
+    fontWeight: '800',
     letterSpacing: 1.5,
     marginBottom: 10,
   },
@@ -613,7 +719,7 @@ const styles = StyleSheet.create({
     fontSize: 34,
     lineHeight: 38,
     letterSpacing: -1.2,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   heroCopy: {
     color: 'rgba(255,255,255,0.72)',
@@ -633,7 +739,7 @@ const styles = StyleSheet.create({
     borderColor: colors.primaryBorder,
   },
   statusBannerPending: {
-    backgroundColor: colors.premiumLavenderBadge,
+    backgroundColor: colors.premiumAccentBadge,
   },
   statusBannerCanceled: {
     backgroundColor: colors.card,
@@ -646,7 +752,7 @@ const styles = StyleSheet.create({
   statusBannerTitle: {
     color: colors.primaryDark,
     fontSize: 14,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   statusBannerBody: {
     color: colors.text,

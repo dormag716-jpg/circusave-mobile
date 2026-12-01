@@ -16,7 +16,7 @@ export const rs = StyleSheet.create({
   },
   pageTitle: {
     fontSize: 26,
-    fontWeight: '900',
+    fontWeight: '800',
     color: colors.textStrong,
     letterSpacing: -0.4,
   },
@@ -54,7 +54,7 @@ export const rs = StyleSheet.create({
   },
   panelTitle: {
     fontSize: 16,
-    fontWeight: '900',
+    fontWeight: '800',
     color: colors.textStrong,
     letterSpacing: -0.2,
   },
@@ -67,7 +67,7 @@ export const rs = StyleSheet.create({
   },
   roundHeading: {
     fontSize: 13,
-    fontWeight: '900',
+    fontWeight: '800',
     color: colors.primaryDark,
     marginTop: 4,
   },
@@ -121,7 +121,7 @@ export const rs = StyleSheet.create({
     padding: 12,
   },
   metricLabel: { fontSize: 12, fontWeight: '600', color: colors.muted },
-  metricValue: { fontSize: 18, fontWeight: '900', color: colors.textStrong, marginTop: 2 },
+  metricValue: { fontSize: 18, fontWeight: '800', color: colors.textStrong, marginTop: 2 },
 
   noticeCard: {
     backgroundColor: colors.warningSoft,
@@ -192,7 +192,7 @@ export const rs = StyleSheet.create({
     justifyContent: 'center',
   },
   modalKicker: { fontSize: 11, fontWeight: '700', color: colors.primary, letterSpacing: 0.3 },
-  modalTitle: { fontSize: 18, fontWeight: '900', color: colors.textStrong },
+  modalTitle: { fontSize: 18, fontWeight: '800', color: colors.textStrong },
   modalScroll: { padding: spacing.screenX, paddingBottom: 40, gap: 14 },
   modalFooter: {
     padding: spacing.screenX,
@@ -210,7 +210,7 @@ export const rs = StyleSheet.create({
     gap: 6,
   },
   referenceLabel: { fontSize: 11, fontWeight: '700', color: colors.muted, letterSpacing: 0.3 },
-  referenceValue: { fontSize: 17, fontWeight: '900', color: colors.textStrong, letterSpacing: 0.4 },
+  referenceValue: { fontSize: 17, fontWeight: '800', color: colors.textStrong, letterSpacing: 0.4 },
 
   metaLine: {
     flexDirection: 'row',

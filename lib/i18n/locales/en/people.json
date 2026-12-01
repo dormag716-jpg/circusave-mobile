@@ -166,6 +166,7 @@
     "confirmUnclaimed": "Confirm you will manage unclaimed hands, or share claim invites first.",
     "startedTitle": "Circle started",
     "startedBody": "Contributions are now active and the payout order is locked.",
+    "startedLateBody": "Your planned start date had passed, so the schedule begins today.",
     "errorTitle": "Unable to start circle",
     "unclaimedTitle": "Unclaimed hands",
     "unclaimedBody_one": "{{count}} planned hand does not have a connected workspace member. You can share a claim invite first or explicitly manage this position.",

@@ -1503,20 +1503,6 @@ function WorkspaceContent({
               accessibilityRole="tab"
               accessibilityState={{ selected }}
             >
-              <View style={styles.tabIcon}>
-                <FontAwesome
-                  name={tab.icon}
-                  size={18}
-                  color={selected ? colors.onColor : colors.muted}
-                />
-                {tab.id === 'chat' && chatUnreadCount > 0 ? (
-                  <View style={styles.chatUnreadBadge}>
-                    <Text style={styles.chatUnreadBadgeText}>
-                      {chatUnreadCount > 99 ? '99+' : chatUnreadCount}
-                    </Text>
-                  </View>
-                ) : null}
-              </View>
               <Text
                 style={[styles.tabText, selected && styles.activeTabText]}
                 numberOfLines={1}
@@ -1525,6 +1511,13 @@ function WorkspaceContent({
               >
                 {t(`tabs.${tab.id}`)}
               </Text>
+              {tab.id === 'chat' && chatUnreadCount > 0 ? (
+                <View style={styles.chatUnreadBadge}>
+                  <Text style={styles.chatUnreadBadgeText}>
+                    {chatUnreadCount > 99 ? '99+' : chatUnreadCount}
+                  </Text>
+                </View>
+              ) : null}
             </Pressable>
           );
         })}
@@ -1963,7 +1956,7 @@ function MemberContributionCard({
                   )}
                 >
                   {submittingHandId === hand.handId ? (
-                    <ActivityIndicator color={colors.primary} />
+                    <ActivityIndicator color={colors.onColor} />
                   ) : (
                     <Text style={styles.memberHandInlineButtonText}>
                       {contributionCopy(t, 'workspace.markAsSent')}
@@ -2210,7 +2203,7 @@ function RoundTab({
             {
               backgroundColor: colors.primary,
               padding: 24,
-              borderRadius: 20,
+              borderRadius: 18,
             },
           ]}
         >
@@ -2254,7 +2247,7 @@ function RoundTab({
             <Text style={{ color: 'rgba(255,255,255,0.8)', fontSize: 12, fontWeight: '700' }}>
               {t('circleWorkspace:setupRound.roster')}
             </Text>
-            <Text style={{ color: colors.onColor, fontSize: 20, fontWeight: '900', marginTop: 4 }}>
+            <Text style={{ color: colors.onColor, fontSize: 20, fontWeight: '800', marginTop: 4 }}>
               {handMetrics}
             </Text>
             <Text
@@ -2275,7 +2268,7 @@ function RoundTab({
         <View
           style={[
             styles.sectionCard,
-            { padding: 0, overflow: 'hidden', backgroundColor: colors.card, borderRadius: 20 },
+            { padding: 0, overflow: 'hidden', backgroundColor: colors.card, borderRadius: 18 },
           ]}
         >
           <View
@@ -2288,7 +2281,7 @@ function RoundTab({
               borderBottomColor: colors.surfaceMuted,
             }}
           >
-            <Text style={{ fontSize: 18, fontWeight: '900', color: colors.textStrong }}>
+            <Text style={{ fontSize: 18, fontWeight: '800', color: colors.textStrong }}>
               {t('circleWorkspace:setupRound.plannedHands')}
             </Text>
             <Text style={{ fontSize: 13, color: colors.muted, fontWeight: '600' }}>
@@ -2363,7 +2356,7 @@ function RoundTab({
             {
               backgroundColor: colors.text,
               padding: 24,
-              borderRadius: 20,
+              borderRadius: 18,
             },
           ]}
         >
@@ -2456,7 +2449,7 @@ function RoundTab({
           {
             backgroundColor: paused ? colors.warningStrong : closed ? colors.muted : colors.primary,
             padding: 24,
-            borderRadius: 20,
+            borderRadius: 18,
           },
         ]}
       >
@@ -2486,7 +2479,7 @@ function RoundTab({
                 alignItems: 'center',
               }}
             >
-              <Text style={{ color: colors.onColor, fontSize: 24, fontWeight: '900' }}>
+              <Text style={{ color: colors.onColor, fontSize: 24, fontWeight: '800' }}>
                 {currentRoundNumber}
               </Text>
             </View>
@@ -2531,7 +2524,7 @@ function RoundTab({
                     ? 'rgba(245,158,11,0.3)'
                     : collectionChip === 'recorded'
                       ? 'rgba(255,255,255,0.2)'
-                      : 'rgba(138,98,52,0.9)',
+                      : colors.goldWash,
               paddingHorizontal: 12,
               paddingVertical: 6,
               borderRadius: 16,
@@ -2551,11 +2544,11 @@ function RoundTab({
                       : 'clock-o'
               }
               size={14}
-              color={collectionChip === 'collecting' ? colors.warningBorder : colors.onColor}
+              color={collectionChip === 'collecting' ? colors.primary : colors.onColor}
             />
             <Text
               style={{
-                color: collectionChip === 'collecting' ? colors.warningBorder : colors.onColor,
+                color: collectionChip === 'collecting' ? colors.primary : colors.onColor,
                 fontSize: 13,
                 fontWeight: '600',
               }}
@@ -2592,7 +2585,7 @@ function RoundTab({
                 style={{
                   color: colors.onColor,
                   fontSize: 22,
-                  fontWeight: '900',
+                  fontWeight: '800',
                   marginTop: 2,
                 }}
               >
@@ -2612,7 +2605,7 @@ function RoundTab({
                 style={{
                   color: colors.onColor,
                   fontSize: 32,
-                  fontWeight: '900',
+                  fontWeight: '800',
                   marginTop: -2,
                 }}
               >
@@ -2664,7 +2657,7 @@ function RoundTab({
                 style={{
                   width: `${Math.max(0, Math.min(100, visibleProgress || 0))}%`,
                   height: '100%',
-                  backgroundColor: colors.success,
+                  backgroundColor: colors.accentBright,
                   borderRadius: 5,
                 }}
               />
@@ -2929,11 +2922,10 @@ function RoundTab({
                       <View style={{ flexDirection: 'row', gap: 8 }}>
                         {canApprove ? (
                           <Pressable
-                            style={{ flex: 1, backgroundColor: colors.success, paddingVertical: 8, borderRadius: 16, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 6 }}
+                            style={{ flex: 1, backgroundColor: colors.accentText, minHeight: 44, paddingVertical: 8, borderRadius: radii.control, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 6 }}
                             disabled={isProcessing}
                             onPress={() => onApprove(member)}
                           >
-                            <FontAwesome name="check-circle-o" size={14} color={colors.onColor} />
                             <Text style={{ color: colors.onColor, fontSize: 13, fontWeight: '800' }}>
                               {contributionCopy(t, 'workspace.review.confirmAction')}
                             </Text>
@@ -2941,7 +2933,7 @@ function RoundTab({
                         ) : null}
                         {canReject ? (
                           <Pressable
-                            style={{ flex: 1, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.danger, paddingVertical: 8, borderRadius: 16, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 6 }}
+                            style={{ flex: 1, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.danger, minHeight: 44, paddingVertical: 8, borderRadius: radii.control, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 6 }}
                             disabled={isProcessing}
                             onPress={() => {
                               setRejectReasonCode('not_received');
@@ -2949,7 +2941,6 @@ function RoundTab({
                               setRejectTarget(member);
                             }}
                           >
-                            <FontAwesome name="times-circle-o" size={14} color={colors.danger} />
                             <Text style={{ color: colors.danger, fontSize: 13, fontWeight: '800' }}>
                               {contributionCopy(t, 'workspace.review.didntReceiveAction')}
                             </Text>
@@ -2966,11 +2957,10 @@ function RoundTab({
                     <>
                       <View style={{ flexDirection: 'row', gap: 8 }}>
                         <Pressable
-                          style={{ flex: 1, backgroundColor: colors.info, paddingVertical: 8, borderRadius: 16, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 6 }}
+                          style={{ flex: 1, backgroundColor: colors.primary, minHeight: 44, paddingVertical: 8, borderRadius: radii.control, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 6 }}
                           disabled={isProcessing}
                           onPress={() => onMarkPaid(member)}
                         >
-                          <FontAwesome name="check-circle-o" size={14} color={colors.onColor} />
                           <Text style={{ color: colors.onColor, fontSize: 13, fontWeight: '800' }}>
                             {contributionCopy(
                               t,
@@ -2980,7 +2970,7 @@ function RoundTab({
                         </Pressable>
                         {canRemindMembers && !isOwnRow ? (
                           <Pressable
-                            style={{ flex: 1, backgroundColor: colors.surfaceMuted, paddingVertical: 8, borderRadius: 16, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 6 }}
+                            style={{ flex: 1, backgroundColor: colors.surfaceMuted, minHeight: 44, paddingVertical: 8, borderRadius: radii.control, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 6 }}
                             disabled={isProcessing}
                             onPress={() => onRemind(member)}
                           >
@@ -3018,7 +3008,7 @@ function RoundTab({
             padding: 0,
             overflow: 'hidden',
             backgroundColor: colors.card,
-            borderRadius: 20,
+            borderRadius: 18,
           },
         ]}
       >
@@ -3116,7 +3106,7 @@ function RoundTab({
             padding: 0,
             overflow: 'hidden',
             backgroundColor: colors.card,
-            borderRadius: 20,
+            borderRadius: 18,
           },
         ]}
       >
@@ -3178,7 +3168,7 @@ function RoundTab({
                 const statusColor = isCompletedRound
                   ? colors.success
                   : isCurrentRound
-                    ? colors.primary
+                    ? colors.accent
                     : colors.muted;
                 const recipientName =
                   round.recipientName ||
@@ -3752,7 +3742,17 @@ function PeopleTab({
       });
       await onRefresh();
       setPendingStartConfirmations(null);
-      setPeopleNotice({ title: t('start.startedTitle'), body: t('start.startedBody'), tone: 'success' });
+      // The backend starts the schedule today when the planned date already passed.
+      const plannedStartPassed =
+        typeof circle.startDate === 'string' &&
+        circle.startDate.slice(0, 10) < new Date().toISOString().slice(0, 10);
+      setPeopleNotice({
+        title: t('start.startedTitle'),
+        body: plannedStartPassed
+          ? `${t('start.startedBody')} ${t('start.startedLateBody')}`
+          : t('start.startedBody'),
+        tone: 'success',
+      });
     } catch (error) {
       logClientError('Unable to start circle', error, { circleId: circle.id });
       setPendingStartConfirmations(null);
@@ -4096,6 +4096,7 @@ function PeopleTab({
                     <Pressable
                       style={({ pressed }) => [
                         styles.setupIconBtn,
+                        { backgroundColor: colors.accentText },
                         (pressed || !shortCode) && { opacity: 0.5 },
                       ]}
                       disabled={!shortCode}
@@ -4103,7 +4104,7 @@ function PeopleTab({
                       accessibilityRole="button"
                       accessibilityLabel={t('invite.share')}
                     >
-                      <FontAwesome name="share-alt" size={15} color={colors.primary} />
+                      <FontAwesome name="share-alt" size={15} color={colors.onColor} />
                     </Pressable>
                   </View>
                 </View>
@@ -4378,7 +4379,7 @@ function PeopleTab({
                       <Text
                         style={{
                           fontSize: 13,
-                          fontWeight: '900',
+                          fontWeight: '800',
                           color: row.inOrder ? colors.primary : colors.warningText,
                         }}
                       >
@@ -5239,7 +5240,7 @@ function ExpandableMemberTile({
                   <Text
                     style={{
                       fontSize: 12,
-                      fontWeight: '900',
+                      fontWeight: '800',
                       color: orderIndex >= 0 ? colors.primary : colors.warningText,
                     }}
                   >
@@ -5776,7 +5777,7 @@ const styles = StyleSheet.create({
   peopleHero: {
     backgroundColor: colors.card,
     borderColor: colors.cardBorder,
-    borderRadius: 20,
+    borderRadius: 18,
     borderWidth: 1,
     padding: 18,
     ...shadows.small,
@@ -5784,7 +5785,7 @@ const styles = StyleSheet.create({
   peopleHeroTitle: {
     color: colors.textStrong,
     fontSize: 22,
-    fontWeight: '900',
+    fontWeight: '800',
     letterSpacing: -0.4,
   },
   peopleHeroSub: {
@@ -5796,7 +5797,7 @@ const styles = StyleSheet.create({
   peopleCard: {
     backgroundColor: colors.card,
     borderColor: colors.cardBorder,
-    borderRadius: 20,
+    borderRadius: 18,
     borderWidth: 1,
     padding: 16,
     ...shadows.small,
@@ -5814,7 +5815,7 @@ const styles = StyleSheet.create({
   peopleCardTitle: {
     color: colors.textStrong,
     fontSize: 16,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   peopleCardSub: {
     color: colors.muted,
@@ -5841,7 +5842,7 @@ const styles = StyleSheet.create({
   peopleCountPillText: {
     color: colors.textStrong,
     fontSize: 12,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   peopleMemberTile: {
     borderRadius: 14,
@@ -5960,7 +5961,7 @@ const styles = StyleSheet.create({
   initialsText: {
     color: colors.primaryDark,
     fontSize: 13,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   compactMemberMeta: {
     color: colors.muted,
@@ -6014,7 +6015,7 @@ const styles = StyleSheet.create({
   validationTitle: {
     color: colors.warningText,
     fontSize: 13,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   validationText: {
     color: colors.warningText,
@@ -6046,7 +6047,7 @@ const styles = StyleSheet.create({
   payoutReviewPositionText: {
     color: colors.primary,
     fontSize: 12,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   payoutReviewName: {
     color: colors.textStrong,
@@ -6123,11 +6124,11 @@ const styles = StyleSheet.create({
   },
   headerCenter: { alignItems: 'center', flex: 1, paddingHorizontal: 8 },
   titleCompact: { fontSize: 22, textAlign: 'center' },
-  tabBarCompact: { gap: 2, marginTop: 12, padding: 4 },
+  tabBarCompact: { marginTop: 10 },
   title: {
     color: colors.textStrong,
     fontSize: 28,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   subtitle: {
     color: colors.muted,
@@ -6148,7 +6149,7 @@ const styles = StyleSheet.create({
   statusTitle: {
     color: colors.textStrong,
     fontSize: 18,
-    fontWeight: '900',
+    fontWeight: '800',
     textAlign: 'center',
   },
   statusText: {
@@ -6204,22 +6205,22 @@ const styles = StyleSheet.create({
   inlineErrorRetry: {
     color: colors.primary,
     fontSize: 13,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   tabBar: {
     backgroundColor: colors.card,
-    borderColor: colors.cardBorder,
-    borderRadius: radii.pill,
-    borderWidth: 1,
+    borderBottomColor: colors.cardBorder,
+    borderBottomWidth: 1,
     flexDirection: 'row',
-    gap: 6,
-    marginTop: 18,
-    padding: 6,
+    marginTop: 14,
   },
   tab: {
     alignItems: 'center',
-    borderRadius: radii.pill,
+    borderBottomColor: 'transparent',
+    borderBottomWidth: 2,
     flex: 1,
+    flexDirection: 'row',
+    gap: 4,
     justifyContent: 'center',
     minHeight: 48,
     paddingHorizontal: 2,
@@ -6230,33 +6231,28 @@ const styles = StyleSheet.create({
   chatUnreadBadge: {
     alignItems: 'center',
     backgroundColor: colors.danger,
-    borderColor: colors.onColor,
     borderRadius: 8,
-    borderWidth: 1.5,
     justifyContent: 'center',
     minHeight: 16,
     minWidth: 16,
-    paddingHorizontal: 3,
-    position: 'absolute',
-    right: -11,
-    top: -8,
+    paddingHorizontal: 4,
   },
   chatUnreadBadgeText: {
     color: colors.onColor,
     fontSize: 8,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   activeTab: {
-    backgroundColor: colors.primary,
+    borderBottomColor: colors.accent,
   },
   tabText: {
-    color: colors.muted,
-    fontSize: 12,
-    fontWeight: '800',
-    marginTop: 4,
+    color: colors.subtle,
+    fontSize: 14,
+    fontWeight: '600',
   },
   activeTabText: {
-    color: colors.onColor,
+    color: colors.accentText,
+    fontWeight: '700',
   },
   section: {
     gap: 14,
@@ -6272,7 +6268,7 @@ const styles = StyleSheet.create({
   paymentRosterCard: {
     backgroundColor: colors.card,
     borderColor: colors.cardBorder,
-    borderRadius: 22,
+    borderRadius: 18,
     borderWidth: 1,
     marginBottom: 16,
     overflow: 'hidden',
@@ -6302,7 +6298,7 @@ const styles = StyleSheet.create({
   paymentRosterTitle: {
     color: colors.textStrong,
     fontSize: 17,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   paymentRosterSummary: {
     color: colors.muted,
@@ -6363,7 +6359,7 @@ const styles = StyleSheet.create({
   paymentRosterAmount: {
     color: colors.textStrong,
     fontSize: 15,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   paymentRosterDetails: {
     backgroundColor: colors.background,
@@ -6396,7 +6392,7 @@ const styles = StyleSheet.create({
   roundDetailsTitle: {
     color: colors.textStrong,
     fontSize: 17,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   roundDetailsSummary: {
     color: colors.muted,
@@ -6483,7 +6479,7 @@ const styles = StyleSheet.create({
   },
   scheduleStatusText: {
     fontSize: 10,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   schedulePrimaryRow: {
     alignItems: 'flex-start',
@@ -6510,7 +6506,7 @@ const styles = StyleSheet.create({
   scheduleRecipientName: {
     color: colors.textStrong,
     fontSize: 17,
-    fontWeight: '900',
+    fontWeight: '800',
     lineHeight: 21,
   },
   scheduleRecipientNameCompleted: {
@@ -6558,7 +6554,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     color: colors.textStrong,
     fontSize: 18,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   sectionSubtitle: {
     color: colors.muted,
@@ -6573,7 +6569,7 @@ const styles = StyleSheet.create({
   },
   heroCard: {
     backgroundColor: colors.primary,
-    borderRadius: 24,
+    borderRadius: 18,
     marginBottom: 14,
     padding: 18,
   },
@@ -6595,7 +6591,7 @@ const styles = StyleSheet.create({
   heroRoundText: {
     color: colors.onColor,
     fontSize: 24,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   heroHeaderCopy: {
     flex: 1,
@@ -6603,13 +6599,13 @@ const styles = StyleSheet.create({
   heroEyebrow: {
     color: 'rgba(255,255,255,0.72)',
     fontSize: 12,
-    fontWeight: '900',
+    fontWeight: '800',
     textTransform: 'uppercase',
   },
   heroTitle: {
     color: colors.onColor,
     fontSize: 22,
-    fontWeight: '900',
+    fontWeight: '800',
     marginTop: 2,
   },
   heroGrid: {
@@ -6643,7 +6639,7 @@ const styles = StyleSheet.create({
     color: colors.onColor,
     flex: 1,
     fontSize: 13,
-    fontWeight: '900',
+    fontWeight: '800',
     textAlign: 'right',
   },
   detailRow: {
@@ -6668,7 +6664,7 @@ const styles = StyleSheet.create({
     color: colors.textStrong,
     flex: 1,
     fontSize: 13,
-    fontWeight: '900',
+    fontWeight: '800',
     textAlign: 'right',
   },
   statusBadge: {
@@ -6696,7 +6692,7 @@ const styles = StyleSheet.create({
   },
   statusBadgeText: {
     fontSize: 12,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   statusBadgeText_muted: {
     color: colors.primaryDark,
@@ -6724,12 +6720,12 @@ const styles = StyleSheet.create({
   primaryButtonText: {
     color: colors.onColor,
     fontSize: 16,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   confirmButton: {
     alignItems: 'center',
     backgroundColor: colors.success,
-    borderRadius: radii.pill,
+    borderRadius: 12,
     justifyContent: 'center',
     minHeight: 40,
     paddingHorizontal: 14,
@@ -6737,12 +6733,12 @@ const styles = StyleSheet.create({
   confirmText: {
     color: colors.onColor,
     fontSize: 13,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   rejectButton: {
     alignItems: 'center',
     backgroundColor: colors.warning,
-    borderRadius: radii.pill,
+    borderRadius: 12,
     justifyContent: 'center',
     minHeight: 40,
     paddingHorizontal: 14,
@@ -6750,12 +6746,12 @@ const styles = StyleSheet.create({
   rejectText: {
     color: colors.onColor,
     fontSize: 13,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   secondaryButton: {
     alignItems: 'center',
     backgroundColor: colors.primarySoft,
-    borderRadius: radii.pill,
+    borderRadius: 12,
     justifyContent: 'center',
     minHeight: 40,
     paddingHorizontal: 14,
@@ -6763,7 +6759,7 @@ const styles = StyleSheet.create({
   secondaryButtonText: {
     color: colors.primaryDark,
     fontSize: 13,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   payoutButton: {
     alignItems: 'center',
@@ -6778,7 +6774,7 @@ const styles = StyleSheet.create({
   payoutButtonText: {
     color: colors.onColor,
     fontSize: 15,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   actionList: {
     gap: 10,
@@ -6819,7 +6815,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: colors.card,
     borderColor: colors.cardBorder,
-    borderRadius: 20,
+    borderRadius: 18,
     borderWidth: 1,
     flexDirection: 'column',
     minHeight: 80,
@@ -6837,7 +6833,7 @@ const styles = StyleSheet.create({
   positionText: {
     color: colors.onColor,
     fontSize: 18,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   personInfo: {
     flex: 1,
@@ -6846,7 +6842,7 @@ const styles = StyleSheet.create({
   personName: {
     color: colors.textStrong,
     fontSize: 16,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   personMetaRow: {
     flexDirection: 'row',
@@ -6877,7 +6873,7 @@ const styles = StyleSheet.create({
   memberActionText: {
     color: colors.primary,
     fontSize: 14,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   ledgerList: {
     gap: 10,
@@ -6886,7 +6882,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: colors.card,
     borderColor: colors.cardBorder,
-    borderRadius: 20,
+    borderRadius: 18,
     borderWidth: 1,
     gap: 8,
     marginTop: 12,
@@ -6932,13 +6928,13 @@ const styles = StyleSheet.create({
   ledgerAmount: {
     color: colors.textStrong,
     fontSize: 14,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   blockedCard: {
     alignItems: 'center',
     backgroundColor: colors.card,
     borderColor: colors.cardBorder,
-    borderRadius: 24,
+    borderRadius: 18,
     borderWidth: 1,
     gap: 10,
     marginTop: 18,
@@ -6947,13 +6943,13 @@ const styles = StyleSheet.create({
   blockedTitle: {
     color: colors.textStrong,
     fontSize: 18,
-    fontWeight: '900',
+    fontWeight: '800',
     marginTop: 12,
   },
   memberDueAmount: {
     color: colors.textStrong,
     fontSize: 22,
-    fontWeight: '900',
+    fontWeight: '800',
     marginTop: 4,
   },
   memberHandRow: {
@@ -7018,16 +7014,15 @@ const styles = StyleSheet.create({
   },
   memberHandInlineButton: {
     alignItems: 'center',
-    borderColor: colors.primary,
-    borderRadius: radii.pill,
-    borderWidth: 1,
+    backgroundColor: colors.primary,
+    borderRadius: radii.control,
     justifyContent: 'center',
     minHeight: 44,
     minWidth: 44,
     paddingHorizontal: 12,
   },
   memberHandInlineButtonText: {
-    color: colors.primary,
+    color: colors.onColor,
     fontSize: 13,
     fontWeight: '800',
   },
@@ -7046,12 +7041,12 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
   paymentInstructions: {
-    backgroundColor: 'rgba(64, 21, 163, 0.05)',
+    backgroundColor: 'rgba(16, 46, 80, 0.05)',
     borderRadius: radii.card,
     padding: 16,
     marginBottom: 16,
     borderWidth: 1,
-    borderColor: 'rgba(64, 21, 163, 0.1)',
+    borderColor: 'rgba(16, 46, 80, 0.1)',
   },
   paymentInstructionsTitle: {
     fontSize: 14,
@@ -7077,7 +7072,7 @@ const styles = StyleSheet.create({
   },
   pendingConfirmationTitle: {
     fontSize: 15,
-    fontWeight: '900',
+    fontWeight: '800',
     color: colors.textStrong,
   },
   pendingConfirmationText: {
@@ -7167,7 +7162,7 @@ const styles = StyleSheet.create({
   },
   modalTitle: {
     fontSize: 20,
-    fontWeight: '900',
+    fontWeight: '800',
     color: colors.textStrong,
   },
   modalDescription: {
@@ -7194,7 +7189,7 @@ const styles = StyleSheet.create({
   },
   swapMemberAvatarText: {
     color: colors.primaryDark,
-    fontWeight: '900',
+    fontWeight: '800',
     fontSize: 12,
   },
   swapMemberName: {
@@ -7208,7 +7203,7 @@ const styles = StyleSheet.create({
   setupShell: {
     backgroundColor: colors.card,
     borderColor: colors.cardBorder,
-    borderRadius: 20,
+    borderRadius: 18,
     borderWidth: 1,
     overflow: 'hidden',
     paddingBottom: 4,
@@ -7231,7 +7226,7 @@ const styles = StyleSheet.create({
   setupTitle: {
     color: colors.textStrong,
     fontSize: 22,
-    fontWeight: '900',
+    fontWeight: '800',
     letterSpacing: -0.3,
   },
   setupSubtitle: {
@@ -7295,7 +7290,7 @@ const styles = StyleSheet.create({
     flex: 1,
     flexShrink: 1,
     fontSize: 18,
-    fontWeight: '900',
+    fontWeight: '800',
     letterSpacing: 1,
     // Show full code; wrap if needed rather than truncating.
     minWidth: 0,
@@ -7395,7 +7390,7 @@ const styles = StyleSheet.create({
   setupMetricValue: {
     color: colors.textStrong,
     fontSize: 16,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   setupMetricLabel: {
     color: colors.muted,
@@ -7414,7 +7409,7 @@ const styles = StyleSheet.create({
   },
   setupModalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(15, 23, 42, 0.45)',
+    backgroundColor: 'rgba(16, 46, 80, 0.45)',
     justifyContent: 'flex-end',
   },
   setupModalSheet: {
@@ -7428,7 +7423,7 @@ const styles = StyleSheet.create({
   setupModalTitle: {
     color: colors.textStrong,
     fontSize: 20,
-    fontWeight: '900',
+    fontWeight: '800',
     textAlign: 'center',
   },
   setupModalBody: {

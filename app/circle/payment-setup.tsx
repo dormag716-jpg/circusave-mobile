@@ -67,6 +67,7 @@ export default function PaymentSetupScreen() {
 
   const [circleName, setCircleName] = useState('');
   const [instructions, setInstructions] = useState('');
+  const [openNotes, setOpenNotes] = useState<string[]>([]);
   const [drafts, setDrafts] = useState<DestinationDraft[]>([createDraft()]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -210,141 +211,130 @@ export default function PaymentSetupScreen() {
               <FontAwesome name="angle-left" size={28} color={colors.primaryDark} />
             </Pressable>
             <View style={styles.headerCopy}>
-              <Text style={styles.kicker}>
+              <Text style={styles.title}>
                 {t('contributions:paymentSetup.title')}
               </Text>
-              <Text style={styles.title}>
+              <Text style={styles.circleName} numberOfLines={1}>
                 {circleName || t('contributions:paymentSetup.circleFallback')}
               </Text>
             </View>
           </View>
 
-          {/* Explainer */}
-          <View style={styles.explainerCard}>
-            <View style={styles.explainerIcon}>
-              <FontAwesome name="info-circle" size={20} color={colors.primary} />
-            </View>
-            <View style={{ flex: 1, gap: 8 }}>
-              <Text style={styles.explainerText}>
-                {t('contributions:paymentSetup.explainer')}
-              </Text>
-              <Text style={styles.explainerText}>
-                {t('contributions:paymentSetup.externalPaymentDisclosure')}
-              </Text>
-            </View>
-          </View>
+          <Text style={styles.shortNote}>
+            {t('contributions:paymentSetup.externalPaymentDisclosure')}
+          </Text>
 
           <View style={styles.formCard}>
-            <Text style={styles.fieldLabel}>
-              {contributionCopy(t, 'paymentSetup.fieldLabel')}
-            </Text>
-            {drafts.map((draft, index) => (
-              <View key={draft.key} style={styles.destinationCard}>
-                <View style={styles.destinationHeader}>
-                  <Text style={styles.destinationIndex}>
-                    {contributionCopy(t, 'paymentSetup.methodLabel')}
-                  </Text>
-                  {drafts.length > 1 ? (
-                    <Pressable
-                      onPress={() =>
+            {drafts.map((draft, index) => {
+              const noteVisible = draft.memo.length > 0 || openNotes.includes(draft.key);
+              return (
+                <View key={draft.key} style={styles.destinationCard}>
+                  <ScrollView
+                    horizontal
+                    showsHorizontalScrollIndicator={false}
+                    contentContainerStyle={styles.methodRow}
+                    keyboardShouldPersistTaps="handled"
+                    accessibilityLabel={contributionCopy(t, 'paymentSetup.methodLabel')}
+                  >
+                    {PAYMENT_DESTINATION_METHODS.map((method) => {
+                      const selected = draft.method === method;
+                      return (
+                        <Pressable
+                          key={method}
+                          style={[styles.methodChip, selected && styles.methodChipSelected]}
+                          onPress={() =>
+                            setDrafts((current) =>
+                              current.map((row) =>
+                                row.key === draft.key ? { ...row, method } : row,
+                              ),
+                            )
+                          }
+                          accessibilityRole="button"
+                          accessibilityState={{ selected }}
+                        >
+                          <Text
+                            style={[
+                              styles.methodChipText,
+                              selected && styles.methodChipTextSelected,
+                            ]}
+                          >
+                            {contributionCopy(t, `paymentSetup.methods.${method}`)}
+                          </Text>
+                        </Pressable>
+                      );
+                    })}
+                  </ScrollView>
+                  <TextInput
+                    style={styles.textInput}
+                    value={draft.destination}
+                    onChangeText={(value) =>
+                      setDrafts((current) =>
+                        current.map((row) =>
+                          row.key === draft.key ? { ...row, destination: value } : row,
+                        ),
+                      )
+                    }
+                    placeholder={contributionCopy(
+                      t,
+                      `paymentSetup.destinationPlaceholder.${draft.method}`,
+                    )}
+                    accessibilityLabel={contributionCopy(t, 'paymentSetup.destinationA11y')}
+                    placeholderTextColor={colors.muted}
+                    maxLength={MAX_PAYMENT_DESTINATION_LENGTH}
+                  />
+                  {noteVisible ? (
+                    <TextInput
+                      style={styles.memoInput}
+                      value={draft.memo}
+                      onChangeText={(value) =>
                         setDrafts((current) =>
-                          current.filter((row) => row.key !== draft.key),
+                          current.map((row) =>
+                            row.key === draft.key ? { ...row, memo: value } : row,
+                          ),
                         )
                       }
-                      accessibilityRole="button"
-                      accessibilityLabel={contributionCopy(
-                        t,
-                        'paymentSetup.removeA11y',
-                      )}
-                    >
-                      <Text style={styles.removeText}>
-                        {contributionCopy(t, 'paymentSetup.removeDestination')}
-                      </Text>
-                    </Pressable>
+                      placeholder={contributionCopy(t, 'paymentSetup.memoPlaceholder')}
+                      accessibilityLabel={contributionCopy(t, 'paymentSetup.memoA11y')}
+                      placeholderTextColor={colors.muted}
+                      maxLength={MAX_PAYMENT_DESTINATION_MEMO_LENGTH}
+                    />
                   ) : null}
-                </View>
-                <View style={styles.methodWrap}>
-                  {PAYMENT_DESTINATION_METHODS.map((method) => {
-                    const selected = draft.method === method;
-                    return (
+                  <View style={styles.destinationActions}>
+                    {!noteVisible ? (
                       <Pressable
-                        key={method}
-                        style={[
-                          styles.methodChip,
-                          selected && styles.methodChipSelected,
-                        ]}
-                        onPress={() =>
-                          setDrafts((current) =>
-                            current.map((row) =>
-                              row.key === draft.key ? { ...row, method } : row,
-                            ),
-                          )
-                        }
+                        onPress={() => setOpenNotes((current) => [...current, draft.key])}
+                        hitSlop={8}
                         accessibilityRole="button"
-                        accessibilityState={{ selected }}
+                        accessibilityLabel={contributionCopy(t, 'paymentSetup.memoA11y')}
                       >
-                        <Text
-                          style={[
-                            styles.methodChipText,
-                            selected && styles.methodChipTextSelected,
-                          ]}
-                        >
-                          {contributionCopy(t, `paymentSetup.methods.${method}`)}
+                        <Text style={styles.linkText}>
+                          {contributionCopy(t, 'paymentSetup.addNote')}
                         </Text>
                       </Pressable>
-                    );
-                  })}
+                    ) : (
+                      <View />
+                    )}
+                    {drafts.length > 1 ? (
+                      <Pressable
+                        onPress={() =>
+                          setDrafts((current) =>
+                            current.filter((row) => row.key !== draft.key),
+                          )
+                        }
+                        hitSlop={8}
+                        accessibilityRole="button"
+                        accessibilityLabel={contributionCopy(t, 'paymentSetup.removeA11y')}
+                      >
+                        <Text style={styles.removeText}>
+                          {contributionCopy(t, 'paymentSetup.removeDestination')}
+                        </Text>
+                      </Pressable>
+                    ) : null}
+                  </View>
+                  {index < drafts.length - 1 ? <View style={styles.rowDivider} /> : null}
                 </View>
-                <Text style={styles.subLabel}>
-                  {contributionCopy(t, 'paymentSetup.destinationLabel')}
-                </Text>
-                <TextInput
-                  style={styles.textInput}
-                  value={draft.destination}
-                  onChangeText={(value) =>
-                    setDrafts((current) =>
-                      current.map((row) =>
-                        row.key === draft.key
-                          ? { ...row, destination: value }
-                          : row,
-                      ),
-                    )
-                  }
-                  placeholder={contributionCopy(
-                    t,
-                    `paymentSetup.destinationPlaceholder.${draft.method}`,
-                  )}
-                  accessibilityLabel={contributionCopy(
-                    t,
-                    'paymentSetup.destinationA11y',
-                  )}
-                  placeholderTextColor={colors.muted}
-                  maxLength={MAX_PAYMENT_DESTINATION_LENGTH}
-                />
-                <Text style={styles.subLabel}>
-                  {contributionCopy(t, 'paymentSetup.memoLabel')}
-                </Text>
-                <TextInput
-                  style={styles.memoInput}
-                  value={draft.memo}
-                  onChangeText={(value) =>
-                    setDrafts((current) =>
-                      current.map((row) =>
-                        row.key === draft.key ? { ...row, memo: value } : row,
-                      ),
-                    )
-                  }
-                  placeholder={contributionCopy(
-                    t,
-                    'paymentSetup.memoPlaceholder',
-                  )}
-                  accessibilityLabel={contributionCopy(t, 'paymentSetup.memoA11y')}
-                  placeholderTextColor={colors.muted}
-                  maxLength={MAX_PAYMENT_DESTINATION_MEMO_LENGTH}
-                />
-                {index < drafts.length - 1 ? <View style={styles.rowDivider} /> : null}
-              </View>
-            ))}
+              );
+            })}
             {drafts.length < MAX_PAYMENT_DESTINATIONS ? (
               <Pressable
                 style={styles.addButton}
@@ -352,7 +342,7 @@ export default function PaymentSetupScreen() {
                 accessibilityRole="button"
                 accessibilityLabel={contributionCopy(t, 'paymentSetup.addA11y')}
               >
-                <FontAwesome name="plus" size={14} color={colors.primary} />
+                <FontAwesome name="plus" size={14} color={colors.accentText} />
                 <Text style={styles.addButtonText}>
                   {contributionCopy(t, 'paymentSetup.addDestination')}
                 </Text>
@@ -414,8 +404,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    marginBottom: 24,
-    paddingTop: 8,
+    marginBottom: 12,
+    paddingTop: 4,
   },
   backButton: {
     backgroundColor: colors.primarySoft,
@@ -427,7 +417,12 @@ const styles = StyleSheet.create({
   },
   headerCopy: { flex: 1 },
   kicker: { fontSize: 12, fontWeight: '700', color: colors.muted, textTransform: 'uppercase', letterSpacing: 0.5 },
-  title: { fontSize: 22, fontWeight: '900', color: colors.textStrong, marginTop: 2 },
+  title: { fontSize: 22, fontWeight: '800', color: colors.textStrong },
+  circleName: { fontSize: 13, color: colors.muted, marginTop: 2 },
+  shortNote: { fontSize: 14, lineHeight: 20, color: colors.muted, marginBottom: 12 },
+  methodRow: { gap: 8, paddingRight: 8 },
+  destinationActions: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  linkText: { fontSize: 14, fontWeight: '700', color: colors.accentText },
 
   explainerCard: {
     flexDirection: 'row',
@@ -446,8 +441,8 @@ const styles = StyleSheet.create({
     borderRadius: radii.card,
     borderWidth: 1,
     borderColor: colors.cardBorder,
-    padding: 20,
-    marginBottom: 16,
+    padding: 16,
+    marginBottom: 12,
   },
   fieldLabel: {
     fontSize: 15,
@@ -455,7 +450,7 @@ const styles = StyleSheet.create({
     color: colors.textStrong,
     marginBottom: 12,
   },
-  destinationCard: { gap: 10, marginBottom: 16 },
+  destinationCard: { gap: 10, marginBottom: 8 },
   destinationHeader: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -521,7 +516,7 @@ const styles = StyleSheet.create({
     gap: 8,
     paddingVertical: 8,
   },
-  addButtonText: { fontSize: 15, fontWeight: '800', color: colors.primary },
+  addButtonText: { fontSize: 15, fontWeight: '800', color: colors.accentText },
   charCount: {
     textAlign: 'right',
     fontSize: 12,
@@ -531,13 +526,14 @@ const styles = StyleSheet.create({
 
   saveButton: {
     backgroundColor: colors.primary,
-    borderRadius: radii.pill,
-    paddingVertical: 18,
+    borderRadius: 12,
+    paddingVertical: 14,
+    minHeight: 52,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 10,
   },
   saveButtonDisabled: { opacity: 0.6 },
-  saveButtonText: { color: colors.onColor, fontSize: 17, fontWeight: '900' },
+  saveButtonText: { color: colors.onColor, fontSize: 17, fontWeight: '800' },
 });

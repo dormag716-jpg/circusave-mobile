@@ -99,7 +99,7 @@ const styles = StyleSheet.create({
   card: {
     backgroundColor: colors.card,
     borderColor: colors.cardBorder,
-    borderRadius: 24,
+    borderRadius: 18,
     borderWidth: 1,
     padding: 22,
     ...shadows.small,
@@ -107,7 +107,7 @@ const styles = StyleSheet.create({
   title: {
     color: colors.textStrong,
     fontSize: 28,
-    fontWeight: '900',
+    fontWeight: '800',
     marginBottom: 8,
   },
   effectiveDate: {

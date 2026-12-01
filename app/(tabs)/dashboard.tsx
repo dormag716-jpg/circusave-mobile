@@ -325,7 +325,7 @@ export default function DashboardScreen() {
   );
 
   return (
-    <SafeAreaView style={styles.screen} edges={['top', 'left', 'right']}>
+    <SafeAreaView style={styles.screen} edges={['left', 'right']}>
       <ScrollView
         contentContainerStyle={[
           styles.content,
@@ -683,7 +683,7 @@ export default function DashboardScreen() {
                         <Text
                           style={[
                             styles.recipient,
-                            { color: colors.success, fontWeight: '900' },
+                            { color: colors.success, fontWeight: '800' },
                           ]}
                         >
                           {t('yourTurn')}
@@ -955,7 +955,7 @@ const styles = StyleSheet.create({
   welcome: {
     color: colors.textStrong,
     fontSize: 25,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   roleBadge: {
     borderRadius: radii.pill,
@@ -971,7 +971,7 @@ const styles = StyleSheet.create({
   roleBadgeText: {
     color: colors.onColor,
     fontSize: 10,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   subtitle: {
     color: colors.muted,
@@ -981,14 +981,14 @@ const styles = StyleSheet.create({
   heroCard: {
     alignItems: 'center',
     backgroundColor: colors.primary,
-    borderRadius: 28,
+    borderRadius: 18,
     marginBottom: 16,
     minHeight: 150,
     padding: 20,
   },
   heroSkeleton: {
     backgroundColor: colors.surfaceMuted,
-    borderRadius: 28,
+    borderRadius: 18,
     marginBottom: 16,
     minHeight: 150,
   },
@@ -1009,14 +1009,14 @@ const styles = StyleSheet.create({
   },
   statSkeleton: {
     backgroundColor: colors.card,
-    borderRadius: 20,
+    borderRadius: 18,
     flex: 1,
     minHeight: 110,
   },
   circleSkeleton: {
     backgroundColor: colors.card,
     borderColor: colors.cardBorder,
-    borderRadius: 24,
+    borderRadius: 18,
     borderWidth: 1,
     minHeight: 128,
   },
@@ -1027,7 +1027,7 @@ const styles = StyleSheet.create({
   carouselHeroCard: {
     alignItems: 'center',
     backgroundColor: colors.primary,
-    borderRadius: 28,
+    borderRadius: 18,
     marginBottom: 4,
     padding: 20,
   },
@@ -1067,7 +1067,7 @@ const styles = StyleSheet.create({
   heroAmount: {
     color: colors.onColor,
     fontSize: 40,
-    fontWeight: '900',
+    fontWeight: '800',
     marginVertical: 4,
   },
   heroSecondary: {
@@ -1098,7 +1098,7 @@ const styles = StyleSheet.create({
     color: colors.primaryDark,
     flexShrink: 1,
     fontSize: 15,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   payDueSubtitle: {
     color: colors.text,
@@ -1110,7 +1110,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     alignSelf: 'flex-start',
     backgroundColor: colors.primary,
-    borderRadius: radii.pill,
+    borderRadius: 12,
     flexDirection: 'row',
     gap: 8,
     marginTop: 10,
@@ -1120,7 +1120,7 @@ const styles = StyleSheet.create({
   payDueButtonText: {
     color: colors.onColor,
     fontSize: 13,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   reviewCard: {
     backgroundColor: colors.warningSoft,
@@ -1133,7 +1133,7 @@ const styles = StyleSheet.create({
   reviewTitle: {
     color: colors.warningText,
     fontSize: 15,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   reviewSubtitle: {
     color: colors.warningText,
@@ -1145,7 +1145,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     alignSelf: 'flex-start',
     backgroundColor: colors.warningStrong,
-    borderRadius: radii.pill,
+    borderRadius: 12,
     flexDirection: 'row',
     gap: 8,
     marginTop: 10,
@@ -1155,7 +1155,7 @@ const styles = StyleSheet.create({
   reviewButtonText: {
     color: colors.onColor,
     fontSize: 13,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   errorCard: {
     alignItems: 'center',
@@ -1174,7 +1174,7 @@ const styles = StyleSheet.create({
   errorTitle: {
     color: colors.text,
     fontSize: 14,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   errorText: {
     color: colors.muted,
@@ -1184,14 +1184,14 @@ const styles = StyleSheet.create({
   },
   retryButton: {
     backgroundColor: colors.primarySoft,
-    borderRadius: radii.pill,
+    borderRadius: 12,
     paddingHorizontal: 14,
     paddingVertical: 9,
   },
   retryText: {
     color: colors.primaryDark,
     fontSize: 12,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   statsRow: {
     flexDirection: 'row',
@@ -1202,7 +1202,7 @@ const styles = StyleSheet.create({
     ...shadows.small,
     alignItems: 'center',
     backgroundColor: colors.card,
-    borderRadius: 20,
+    borderRadius: 18,
     flex: 1,
     minHeight: 110,
     padding: 14,
@@ -1210,7 +1210,7 @@ const styles = StyleSheet.create({
   statValue: {
     color: colors.textStrong,
     fontSize: 20,
-    fontWeight: '900',
+    fontWeight: '800',
     marginTop: 8,
     textAlign: 'center',
   },
@@ -1248,7 +1248,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     color: colors.text,
     fontSize: 18,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   seeAll: {
     color: colors.primary,
@@ -1260,7 +1260,7 @@ const styles = StyleSheet.create({
   circleCard: {
     backgroundColor: colors.card,
     borderColor: colors.cardBorder,
-    borderRadius: 24,
+    borderRadius: 18,
     borderWidth: 1,
     padding: 16,
   },
@@ -1273,7 +1273,7 @@ const styles = StyleSheet.create({
     color: colors.textStrong,
     flex: 1,
     fontSize: 18,
-    fontWeight: '900',
+    fontWeight: '800',
     paddingRight: 12,
   },
   progressRing: {
@@ -1288,7 +1288,7 @@ const styles = StyleSheet.create({
   progressText: {
     color: colors.primary,
     fontSize: 14,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   circleMeta: {
     color: colors.muted,
@@ -1302,7 +1302,7 @@ const styles = StyleSheet.create({
   manageLabel: {
     color: colors.success,
     fontSize: 12,
-    fontWeight: '900',
+    fontWeight: '800',
     marginTop: 8,
   },
   emptyCard: {
@@ -1316,7 +1316,7 @@ const styles = StyleSheet.create({
   emptyTitle: {
     color: colors.text,
     fontSize: 18,
-    fontWeight: '900',
+    fontWeight: '800',
     marginTop: 14,
   },
   emptyText: {
@@ -1334,7 +1334,7 @@ const styles = StyleSheet.create({
   actionButton: {
     alignItems: 'center',
     backgroundColor: colors.primary,
-    borderRadius: radii.pill,
+    borderRadius: 12,
     flex: 1,
     flexDirection: 'row',
     gap: 10,
@@ -1348,7 +1348,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     color: colors.onColor,
     fontSize: 14,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   secondaryAction: {
     backgroundColor: colors.card,
@@ -1360,7 +1360,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     color: colors.primary,
     fontSize: 14,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   pressed: {
     opacity: 0.9,

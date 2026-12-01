@@ -87,7 +87,7 @@ export function DecisionSheet({
 
 const styles = StyleSheet.create({
   overlay: {
-    backgroundColor: 'rgba(17, 24, 39, 0.58)',
+    backgroundColor: 'rgba(16, 46, 80, 0.58)',
     flex: 1,
     justifyContent: 'flex-end',
   },
@@ -119,7 +119,7 @@ const styles = StyleSheet.create({
   title: {
     color: colors.textStrong,
     fontSize: 22,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   body: {
     color: colors.muted,
@@ -161,7 +161,7 @@ const styles = StyleSheet.create({
   primaryText: {
     color: colors.onColor,
     fontSize: 15,
-    fontWeight: '900',
+    fontWeight: '800',
     textAlign: 'center',
   },
   pressed: {

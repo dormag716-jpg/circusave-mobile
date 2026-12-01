@@ -507,7 +507,7 @@ export default function ActivityScreen() {
     feed.summary.pendingReview > 0;
 
   return (
-    <SafeAreaView style={styles.screen} edges={['top', 'left', 'right']}>
+    <SafeAreaView style={styles.screen} edges={['left', 'right']}>
       <SectionList
         sections={sections}
         keyExtractor={(item, index) =>
@@ -969,8 +969,8 @@ const styles = StyleSheet.create({
   },
   title: {
     color: colors.textStrong,
-    fontSize: 28,
-    fontWeight: '900',
+    fontSize: 24,
+    fontWeight: '800',
   },
   subtitle: {
     color: colors.muted,
@@ -1007,7 +1007,7 @@ const styles = StyleSheet.create({
   summaryValue: {
     color: colors.textStrong,
     fontSize: 16,
-    fontWeight: '900',
+    fontWeight: '800',
     marginTop: 4,
   },
   filterRow: {
@@ -1038,7 +1038,7 @@ const styles = StyleSheet.create({
   inlineErrorRetry: {
     color: colors.primary,
     fontSize: 13,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   filterPill: {
     backgroundColor: colors.card,
@@ -1131,7 +1131,7 @@ const styles = StyleSheet.create({
   },
   amount: {
     fontSize: 16,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   date: {
     color: colors.subtle,
@@ -1149,7 +1149,7 @@ const styles = StyleSheet.create({
   statusTitle: {
     color: colors.text,
     fontSize: 17,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   statusText: {
     color: colors.muted,
@@ -1177,7 +1177,7 @@ const styles = StyleSheet.create({
   emptyTitle: {
     color: colors.text,
     fontSize: 20,
-    fontWeight: '900',
+    fontWeight: '800',
     marginTop: 24,
   },
   emptyText: {
@@ -1193,8 +1193,8 @@ const styles = StyleSheet.create({
   },
   upgradeBox: {
     alignItems: 'center',
-    backgroundColor: colors.premiumLavenderBadge,
-    borderColor: colors.premiumLavender,
+    backgroundColor: colors.premiumAccentBadge,
+    borderColor: colors.premiumAccent,
     borderRadius: radii.card,
     borderWidth: 1,
     padding: 16,
@@ -1230,7 +1230,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: colors.card,
     borderColor: colors.cardBorder,
-    borderRadius: radii.pill,
+    borderRadius: 12,
     borderWidth: 1,
     flexDirection: 'row',
     gap: 8,

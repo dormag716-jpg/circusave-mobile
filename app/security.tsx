@@ -221,14 +221,16 @@ export default function SecurityScreen() {
       biometricUnlockEnabled: preferences.biometricUnlockEnabled && compatibleEnrolled,
       authenticate: () => authenticateForAppLockChange(t('confirmDisableTitle'), t('common:cancel')),
       promptPassword,
-      verifyPassword: (password) =>
-        verifyAccountPassword({
+      verifyPassword: async (password) =>
+        (await verifyAccountPassword({
           email: session?.user.email || '',
           password,
           expectedUserId: userId,
           login,
           revokeVerificationSession: (proofToken) => logout(proofToken),
-        }),
+        })) === 'success'
+          ? 'success'
+          : 'failed',
     });
     if (proof === 'failed' && mountedRef.current) {
       Alert.alert(t('confirmDisableTitle'), t('confirmDisableFailed'));
@@ -764,7 +766,7 @@ const styles = StyleSheet.create({
   },
   modalBackdrop: {
     flex: 1,
-    backgroundColor: 'rgba(15, 23, 42, 0.45)',
+    backgroundColor: 'rgba(16, 46, 80, 0.45)',
     justifyContent: 'center',
     padding: spacing.screenX,
   },

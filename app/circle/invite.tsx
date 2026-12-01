@@ -742,7 +742,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 22,
-    fontWeight: '900',
+    fontWeight: '800',
     color: colors.textStrong,
     marginTop: 2,
   },
@@ -791,7 +791,7 @@ const styles = StyleSheet.create({
   },
   shareHeroTitle: {
     fontSize: 16,
-    fontWeight: '900',
+    fontWeight: '800',
     color: colors.textStrong,
   },
   shareHeroText: {
@@ -810,7 +810,7 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 17,
-    fontWeight: '900',
+    fontWeight: '800',
     color: colors.textStrong,
   },
   sectionSubtitle: {
@@ -878,7 +878,7 @@ const styles = StyleSheet.create({
   codeValue: {
     flex: 1,
     fontSize: 22,
-    fontWeight: '900',
+    fontWeight: '800',
     color: colors.textStrong,
     letterSpacing: 1,
   },
@@ -916,7 +916,7 @@ const styles = StyleSheet.create({
   },
   claimPositionText: {
     fontSize: 13,
-    fontWeight: '900',
+    fontWeight: '800',
     color: colors.primary,
   },
   claimName: {
@@ -954,7 +954,7 @@ const styles = StyleSheet.create({
   primaryButtonText: {
     color: colors.onColor,
     fontSize: 16,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   disabledButton: {
     opacity: 0.55,

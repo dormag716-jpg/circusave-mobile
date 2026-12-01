@@ -600,7 +600,7 @@ const styles = StyleSheet.create({
   unreadBadgeText: {
     color: colors.onColor,
     fontSize: 10,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   newChatButton: {
     alignItems: 'center',
@@ -625,7 +625,7 @@ const styles = StyleSheet.create({
   emptyTitle: {
     color: colors.textStrong,
     fontSize: 15,
-    fontWeight: '900',
+    fontWeight: '800',
     textAlign: 'center',
   },
   emptyText: {
@@ -652,7 +652,7 @@ const styles = StyleSheet.create({
   retryText: {
     color: colors.danger,
     fontSize: 12,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   loadingCard: {
     alignItems: 'center',
@@ -685,7 +685,7 @@ const styles = StyleSheet.create({
   modalTitle: {
     color: colors.textStrong,
     fontSize: 22,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   modalSubtitle: {
     color: colors.muted,
@@ -722,7 +722,7 @@ const styles = StyleSheet.create({
   memberName: {
     color: colors.textStrong,
     fontSize: 15,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   memberHint: {
     color: colors.muted,

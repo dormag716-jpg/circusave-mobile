@@ -68,6 +68,8 @@
   "memberInformationalOnly": "Your organizer will start the circle when the structure is ready. No acceptance action is required from you.",
   "missingBodyStructural": "Start the circle to lock the structure. A final structure snapshot is created automatically at start when needed.",
   "started": "Circle started.",
+  "startDateShiftNotice": "The planned start date has passed. The schedule will begin the day you start, so these dates move forward.",
+  "startedLate": "Your planned start date had passed, so the schedule begins today.",
   "stale": "The circle structure changed. Refresh and review again.",
   "genericError": "The request could not be completed. Please try again.",
   "retry": "Retry",
